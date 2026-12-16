@@ -1,0 +1,7 @@
+CLAUDE.md
+__pycache__/
+*.pyc
+psf/
+*.raw
+simulation/
+figures/
