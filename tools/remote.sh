@@ -1,13 +1,14 @@
 #!/bin/bash
-# From your laptop: sync the repo to adroit, regenerate netlists there, run an OCEAN script on adroit-vis (run7).
-# usage: tools/remote.sh ocean/smoke.ocn [env assignments...]     e.g. VDD_ONLY=0.8 tools/remote.sh ocean/delay_table.ocn
-# GENARGS="--razor-file ..." passes options to tools/gen_netlists.py; GENWHICH selects benches.
-set -e
-cd "$(dirname "$0")/.."
-HOST=${TOPK_HOST:-adroit}
-RDIR=${TOPK_RDIR:-topk-razor}
-rsync -a --delete --exclude .git --exclude simulation --exclude figures --exclude __pycache__ ./ $HOST:$RDIR/
-ENVS=""
-for v in VDD_ONLY OUT_CSV NADD QUICK; do [ -n "${!v}" ] && ENVS="$ENVS $v=${!v}"; done
-ssh $HOST "cd $RDIR && python3 tools/gen_netlists.py $GENARGS $GENWHICH && ssh adroit-vis 'cd $PWD/$RDIR 2>/dev/null; cd ~/$RDIR && env $ENVS run7 bash tools/ocean_run.sh $1'"
-rsync -a $HOST:$RDIR/data/ data/
+# Sync source to any SSH host/path, then submit a Slurm job. Never deletes remote files.
+# Configure TOPK_HOST, TOPK_RDIR and remote TOPK_CONFIG; remaining args go to run_sweep.sh.
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+: "${TOPK_HOST:=adroit}"
+: "${TOPK_RDIR:?Set TOPK_RDIR to an absolute remote repository directory}"
+: "${TOPK_CONFIG:?Set TOPK_CONFIG to an absolute remote configuration file}"
+printf -v DEST '%q' "$TOPK_RDIR"
+ssh "$TOPK_HOST" "mkdir -p $DEST"
+rsync -a --exclude .git --exclude simulation --exclude runs --exclude figures --exclude __pycache__ --exclude netlists/tb --exclude data --exclude logs "$ROOT/" "$TOPK_HOST:$TOPK_RDIR/"
+printf -v CONFIG '%q' "$TOPK_CONFIG"
+printf -v ARGS ' %q' "${@:-smoke}"
+ssh "$TOPK_HOST" "cd $DEST && TOPK_CONFIG=$CONFIG bash tools/run_sweep.sh$ARGS"

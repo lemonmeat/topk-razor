@@ -2,7 +2,7 @@
 
 Usage: python tools/gen_netlists.py [--razor-file F --razor-subckt NAME --razor-pins d,clk,clkd,restore,q,qs,err,vdd,vss]
                                     [--nadd N] [--nbuf M] [which ...]
-  which = delay razor razor_energy dff dff_energy buf energy   (default: all)
+  which = delay razor razor_energy dff dff_energy buf energy recovery   (default: all)
 
 Conventions shared by every bench
   * clk rises at t = T, 2T, 3T ...; supplies are DC sources with their own name so OCEAN can meter them
@@ -69,6 +69,15 @@ def delay_bench():
     write("tb_delay", L, dv)
 
 
+def razor_nodes(roles, index=None):
+    """Map exported positional terminal roles onto stable bench signal names."""
+    suffix = "" if index is None else str(index)
+    nodes = dict(d="d", clk="clk", clkd="clkd", restore="restore",
+                 q="q" + suffix, qs="qs" + suffix, err="err" + suffix,
+                 vdd="vdd_x", vss="0")
+    return " ".join(nodes[role] for role in roles)
+
+
 def seq_bench(name, cell, razor_file=None, razor_pins=None):
     """One sequential cell (razor_ff or tg_dff) with a late-arrival D source.
     Edges: T (primes d0), 2T (test edge), 3T. D = d0, steps to d1 at 2T+tArr, steps to dR at 2.7T.
@@ -81,7 +90,7 @@ def seq_bench(name, cell, razor_file=None, razor_pins=None):
         p = razor_pins
         L.append(f"Vclkd (clkd 0) vsource type=pulse val0=0 val1=VDD delay=T+tD period=T width=T/2 {EDGE}")
         L.append(f"Vrst (restore 0) vsource type=pulse val0=0 val1=VDD*rest delay=2.75*T width=T {EDGE}")
-        L.append(f"XDUT ({' '.join([p['d'], p['clk'], p['clkd'], p['restore'], p['q'], p['qs'], p['err'], p['vdd'], p['vss']])}) RAZOR_SUBCKT")
+        L.append(f"XDUT ({razor_nodes(p)}) RAZOR_SUBCKT")
         L.append("Cq (q 0) capacitor c=5f\nCqs (qs 0) capacitor c=2f\nCerr (err 0) capacitor c=2f")
     else:
         L.append("XDUT (d clk q vdd_x 0) tg_dff")
@@ -102,8 +111,8 @@ def seq_energy_bench(name, cell, razor_file=None, razor_pins=None, n=8):
         L.append("Vrst (restore 0) vsource dc=0 type=dc")
     for i in range(n):
         if cell == "razor":
-            L.append(f"XDUT{i} ({' '.join([p['d'], p['clk'], p['clkd'], p['restore'], p['q'] + str(i), p['qs'] + str(i), p['err'] + str(i), 'vdd_x', p['vss']])}) RAZOR_SUBCKT")
-            L.append(f"Cq{i} ({p['q']}{i} 0) capacitor c=5f\nCe{i} ({p['err']}{i} 0) capacitor c=2f")
+            L.append(f"XDUT{i} ({razor_nodes(p, i)}) RAZOR_SUBCKT")
+            L.append(f"Cq{i} (q{i} 0) capacitor c=5f\nCe{i} (err{i} 0) capacitor c=2f")
         else:
             L.append(f"XDUT{i} (d clk q{i} vdd_x 0) tg_dff")
             L.append(f"Cq{i} (q{i} 0) capacitor c=5f")
@@ -159,13 +168,19 @@ def main():
     ap.add_argument("which", nargs="*")
     ap.add_argument("--razor-file", default=str(CELLS / "stdcells.scs"))
     ap.add_argument("--razor-subckt", default="razor_ff")
-    ap.add_argument("--razor-pins", default="d,clk,clkd,restore,q,qs,err,vdd,vss")
+    ap.add_argument("--razor-pins", default="d,clk,clkd,restore,q,qs,err,vdd,vss",
+                    help="canonical roles in the exported positional terminal order")
     ap.add_argument("--nadd", type=int, default=100)
     ap.add_argument("--nbuf", type=int, default=8)
+    ap.add_argument("--nprot", type=int, default=17)
+    ap.add_argument("--npen", type=int, default=2)
     a = ap.parse_args()
     names = "d clk clkd restore q qs err vdd vss".split()
-    pins = dict(zip(names, a.razor_pins.split(",")))
-    pins.update(vdd="vdd_x", vss="0")       # supply pins are fixed by the bench
+    pins = a.razor_pins.split(",")
+    if len(pins) != len(names) or set(pins) != set(names):
+        ap.error("--razor-pins must list each canonical role exactly once, in exported terminal order")
+    if a.nadd < 1 or a.nbuf != 8:
+        ap.error("--nadd must be positive; scalar measurement requires --nbuf 8")
     rf = None if Path(a.razor_file) == CELLS / "stdcells.scs" else a.razor_file
     todo = a.which or "delay razor razor_energy dff dff_energy buf energy".split()
     for w in todo:
@@ -181,6 +196,9 @@ def main():
             seq_energy_bench("tb_dff_energy", "dff")
         elif w == "buf":
             buf_bench(a.nbuf)
+        elif w == "recovery":
+            import gen_recovery
+            gen_recovery.generate_benches(sys.modules[__name__], a.nprot, a.npen, rf, pins)
         elif w == "energy":
             import streams
             for s, g in streams.STREAMS.items():
@@ -188,7 +206,7 @@ def main():
         else:
             sys.exit("unknown bench " + w)
     # custom razor subckt name: patch the placeholder
-    for p in OUT.glob("tb_razor*/netlist"):
+    for p in OUT.glob("*/netlist"):
         p.write_text(p.read_text().replace("RAZOR_SUBCKT", a.razor_subckt))
 
 

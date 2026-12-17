@@ -8,12 +8,14 @@ netlists/reference/   original ADE netlist of the adder testbench
 ocean/                OCEAN scripts: smoke, razor_func, delay_table, energy_adder, scalars (docs/RUNNING.md)
 tools/                netlist generators, sweep runner, data merge / verification
 data/                 Spectre results (delay_table.csv, scalars.csv); data/reference has the earlier adder results
-docs/RUNNING.md       how to run the simulations on Adroit and how the Razor team tests their cell
+docs/RUNNING.md       Slurm submission, environment configuration, and custom cell validation
+docs/METHODOLOGY.md   measurement definitions, data contract, and model limitations
+docs/RECOVERY.md      reference recovery controller, diagnostics, and remaining integration
 model/streams.py      operand stream generators
 model/replay.py       delay table loading, VDD interpolation, replay counting
 model/edp.py          per-k sizing and EDP metrics
 model/run.py          end-to-end run, writes figures/edp_vs_k.png
 ```
 
-Simulations (Adroit, Spectre only): see `docs/RUNNING.md`. Model: `pip install -r requirements.txt`, then `python model/run.py`.
+Simulations (Adroit Slurm compute jobs, Spectre only): see `docs/RUNNING.md`. Model: `pip install -r requirements.txt`, then `python model/run.py`.
 The adder has 33 input flops (A, B, carry-in); carry-in is a random bit per addition in the operand streams.

@@ -1,125 +1,143 @@
-# Running the simulations (Adroit, Spectre via OCEAN)
+# Running on Adroit with Slurm
 
-Everything runs on **adroit-vis inside the `run7` container**. Spectre and OCEAN are only available there, and
-`run7` is what provides the supported OS. Simulations are Spectre transient runs driven by OCEAN scripts; no UltraSim.
+Submit simulations from an Adroit login node with `sbatch`. OCEAN and Spectre run on allocated compute nodes inside `run7`; the login node handles submission and netlist generation. See Princeton's [first Slurm job guide](https://researchcomputing.princeton.edu/get-started/guide-princeton-clusters/3-first-slurm-job). No visualization-node hop is needed.
 
-## One-time setup
+## Configure your environment
 
-```
-ssh adroit
-git clone git@github.com:lemonmeat/topk-razor.git ~/topk-razor      # or your fork
-ssh adroit-vis                                                       # all later commands run here
-cd ~/topk-razor
-python3 tools/gen_cells.py && python3 tools/extract_adder.py         # only needed if you changed them (outputs are committed)
-```
+Clone or copy this repository to any compute-visible directory under your home or scratch space. Commands below run from that repository root. Python 3 and NumPy are needed for netlist generation; the model additionally needs Matplotlib (`requirements.txt`). Use your usual Python environment or a virtual environment.
 
-`~/ece462/profile` (your Cadence environment script) must exist; `tools/ocean_run.sh` sources it. If your model files live
-elsewhere set `GPDK045_MODEL=/path/to/gpdk045.scs` (default is the course copy) and `GPDK045_SECTION` (default `tt`).
+Create a shell configuration file at a location of your choice, for example `$HOME/.config/topk.env`:
 
-## Layout
-
-| Path | What |
-|---|---|
-| `netlists/cells/rca16.scs` | post-layout extracted 16-bit adder (`rca16`), pins `A<15:0> B<15:0> Ci Co S<15:0> VDDA` |
-| `netlists/cells/stdcells.scs` | generated gates, `tg_dff`, `padbuf`, and the **reference** `razor_ff` |
-| `netlists/tb/<bench>/netlist` | generated testbenches (git-ignored, rebuilt by `tools/gen_netlists.py`) |
-| `ocean/*.ocn` | OCEAN scripts (below) |
-| `data/*.csv` | outputs; `delay_table.csv` and `scalars.csv` feed `model/run.py` |
-
-## Quick start: does the toolchain work?
-
-```
-cd ~/topk-razor
-python3 tools/gen_netlists.py                       # writes netlists/tb/*
-run7 bash tools/ocean_run.sh ocean/smoke.ocn        # ~10 s; prints SMOKE PASS
+```bash
+export CADENCE_PROFILE=/absolute/path/to/cadence-environment.sh
+export GPDK045_MODEL=/absolute/path/to/gpdk045.scs
+export GPDK045_SECTION=tt
+# Optional: location for isolated run directories (default: repository/runs).
+export TOPK_RUNS=/scratch/network/your-netid/topk-runs
+# Optional: run7 by default; use none only with a working native Cadence installation.
+export TOPK_CONTAINER=run7
 ```
 
-Expect (VDD = 1.0 V): last output crossing about 2.3 ns after launch, `SMOKE PASS`. If OCEAN prints `*Error*` it stops
-cleanly (no hang). Spectre messages are in `simulation/<name>/psf/spectre.out`.
+Replace the paths with files you can read on compute nodes and inside the container. The Cadence profile must configure `ocean`, `spectre`, and license access in a noninteractive Bash shell. It must not start an interactive shell. Nothing assumes a particular course directory, username, clone location, or model owner. The supplied `run7` binds home and scratch. The worker feeds a quoted shell script through stdin so settings survive the site launcher's argument handling. Cadence's internal netlist setup cannot handle whitespace in run directories: submission rejects such `TOPK_RUNS` paths. If your repository path has spaces, set `TOPK_RUNS` to a separate shared path without spaces.
 
-## Testing a Razor I schematic (for the Razor team)
+Select the file before submitting:
 
-1. In Virtuoso, make sure your cell has these pins (names can differ, see step 3):
-
-   | Pin | Dir | Meaning |
-   |---|---|---|
-   | `d` | in | data from the adder |
-   | `clk` | in | main clock |
-   | `clkd` | in | delayed shadow clock (driven by the testbench; do not build the delay inside the cell yet) |
-   | `restore` | in | 1: the main flop loads the shadow value at the next `clk` edge |
-   | `q` | out | main output (after the restore mux) |
-   | `qs` | out | shadow flop output |
-   | `err` | out | main xor shadow (read just before the next clk edge) |
-   | `vdd`, `vss` | | supplies |
-
-2. Export a Spectre netlist of your cell (CIW or ADE: *Simulation > Netlist > Create*; or `si`), and keep only its
-   `subckt ... ends` block in a file, e.g. `netlists/cells/razor_team.scs`. Use the same device models (`g45n1svt`, `g45p1svt`).
-3. Regenerate the benches with your cell and pin order (order = `d,clk,clkd,restore,q,qs,err,vdd,vss`, give *your* names):
-
-   ```
-   python3 tools/gen_netlists.py razor razor_energy \
-       --razor-file $PWD/netlists/cells/razor_team.scs --razor-subckt MY_RAZOR \
-       --razor-pins D,CLK,CLKD,RESTORE,Q,QS,ERR,VDD,VSS
-   ```
-4. Run the functional test:
-
-   ```
-   run7 bash tools/ocean_run.sh ocean/razor_func.ocn            # 3 supplies (0.60, 0.85, 1.10 V), several minutes
-   run7 env QUICK=1 bash tools/ocean_run.sh ocean/razor_func.ocn   # one supply, fast
-   ```
-
-   The log has one `RZ ...` line per check and ends with `RAZOR_FUNC PASS` or `FAIL`:
-   - C1 early data captured by both flops, `err`=0
-   - C2 data inside the shadow window: main flop misses it, shadow catches it, `err`=1; with `restore` the main flop
-     has the right value one cycle later
-   - C3 data later than the shadow window is not captured (marks the window edge)
-   - C4 shadow hold: data changing at tD+1 ns after the edge must not corrupt the shadow
-   - C5 sweeping the arrival time goes early -> detected -> late and never back
-
-   It also reports `t_setup_razor`, `t_setup_shadow`, `t_hold_shadow`, `t_detect` (ns) and writes
-   `data/scalars_razor.csv` for the model.
-5. Energy of the cell, static vs toggling data: `PART=razor` with `ocean/scalars.ocn` (see below).
-
-The reference cell in `stdcells.scs` passes at 1.0 V; use it as an example of intended behaviour.
-
-## Full project run (once the smoke and Razor tests make sense)
-
-All scripts take `VDD_ONLY=<v>` (one supply, used for sharding) and write per-VDD CSVs when set.
-
-```
-tools/run_sweep.sh razor   4      # Razor timing scalars   -> data/scalars_razor_<v>.csv
-tools/run_sweep.sh scalars 4      # DFF, Razor energy, buffers -> data/scalars_cells_<v>.csv
-tools/run_sweep.sh energy  4      # adder energy per addition, both streams -> data/scalars_energy_<v>.csv
-tools/run_sweep.sh delay   4      # delay table: 11 VDDs x 17 origins x 2 edges x 5 backgrounds (~170 runs per VDD)
-python3 tools/merge_data.py
-python3 tools/verify_data.py
-python3 model/run.py              # writes figures/edp_vs_k.png
+```bash
+export TOPK_CONFIG="$HOME/.config/topk.env"
 ```
 
-`run_sweep.sh` takes the number of parallel shards as its second argument (each holds a Virtuoso licence; start with 4).
-Set `QUICK=1` for a short sanity version of the delay table and scalars, `NADD=<n>` for fewer additions in the energy runs.
-VDD points: 0.60 to 1.10 V in 0.05 V steps (override with `VDDS="0.8 0.9"`).
+The submitter reads that file and records the supported settings in the run directory. It passes settings explicitly **inside** `run7`, so environment forwarding does not depend on container inheritance. `.topk_env` is no longer used. Keep any relative paths in a configuration file out of use; absolute paths survive scheduler working-directory changes.
 
-Not produced yet: `e_rec` and `e_recovery_logic` need the recovery generator (error OR tree, stall/replay sequencing).
-Put measured values in `data/scalars_manual.csv` (`vdd,name,value,unit`); `merge_data.py` merges them last.
+## Submit a smoke test
 
-## What each bench measures
+```bash
+bash tools/run_sweep.sh smoke 1 --time=00:05:00
+```
 
-| Bench | Content | Used for |
-|---|---|---|
-| `tb_delay` | 33 input flops (A, B, Ci) -> `rca16` -> 17 flop D-pin loads; 3 supplies (`Vdut`, `Vreg`, `Vld`) | delay table, smoke |
-| `tb_energy_{uniform,signed}` | same, PWL operand streams from `model/streams.py` | `e_add_*` |
-| `tb_razor`, `tb_razor_energy` | one Razor flop, late-arrival data; 8 copies for energy | Razor scalars |
-| `tb_dff`, `tb_dff_energy` | regular DFF | `t_setup`, `e_reg` |
-| `tb_buf` | chain of 8 padding buffers | `buf_delay`, `buf_energy` |
+The command prints an absolute run directory and array job ID. Each submission snapshots the scripts, model, and cell netlists, generates benches there, and submits one array task per VDD. Each task has its own simulation directory and log. Nothing writes to the repository's canonical CSV inputs.
 
-Delay reference is the clock edge at the input flops (launch edge = 2T, T = 5 ns); sources switch at 1.75T while the clock is low.
+```bash
+squeue -j JOBID
+sacct -j JOBID --format=JobID,State,ExitCode,Elapsed,NodeList
+cat /absolute/run/directory/logs/JOBID_0.log
+# Cancel only your intended job if needed:
+scancel JOBID
+```
 
-## OCEAN notes learned the hard way
+Success requires `SMOKE PASS`, `TOPK SUCCESS`, a `logs/0.ok` marker, and Slurm state `COMPLETED` with exit code `0:0`. A completion marker is created only after the OCEAN wrapper succeeds. Inspect `simulation/<task>/<bench>/psf/spectre.out` and `simulation/<task>/ocean.log` when troubleshooting. Queue wait is separate from elapsed execution time.
 
-- Netlist directories must contain a file named exactly `netlist` (+ `netlistHeader`, `netlistFooter`); `design()` points at it.
-- Design variables set with `desVar` must **not** also be declared with `parameters` in the netlist (Spectre: duplicate parameter).
-  The generator writes defaults to `netlists/tb/<bench>/desvars` and `topkOpen` loads them.
-- Read a source current with `getData("Vdut:p" ?result "tran")`; energy is `-VDD * integ(i t0 t1)`.
-- `getShellEnvVar` (not `getShellEnvVal`), and `t` cannot be a variable name.
-- OCEAN scripts end with `topkMain('proc)` which catches errors and exits; always run with stdin closed (done in `ocean_run.sh`).
+## Sweep measurements
+
+```bash
+bash tools/run_sweep.sh razor   4
+bash tools/run_sweep.sh scalars 4
+bash tools/run_sweep.sh energy  4
+bash tools/run_sweep.sh delay   4
+```
+
+The second argument caps concurrent array tasks **per submission**. Each task requests one node, one CPU, 4 GB RAM, and two hours by default. Further arguments are passed to `sbatch`, for example `--time=04:00:00`, `--partition=class`, or `--account=...`, according to your allocation. One process runs OCEAN and one Spectre simulation at a time per task. License feature checkout counts depend on the Cadence license configuration; a task count is not a measured license count. Four concurrent submissions with cap four can run sixteen tasks in total. Start small.
+
+Default VDDs are 0.60–1.10 V in 0.05 V steps. Configuration or exported variables can override `VDDS`, `QUICK`, `NADD`, and `PART`:
+
+```bash
+export VDDS="0.85 1.00"
+export NADD=4
+export QUICK=1
+bash tools/run_sweep.sh delay 2 --time=00:10:00
+bash tools/run_sweep.sh energy 2 --time=00:10:00
+unset QUICK
+```
+
+`NADD` sets both the generated operand sequence and the energy integration length (default 100). `QUICK=1` reduces delay coverage to three origins, one edge, one background, and makes timing bisection coarser; it does not produce a complete model-ready delay table. Leave it unset for production. `PART=dff|razor|buf|all` selects cell scalar measurements; leave it unset for all. Razor quick mode honors the selected VDD and writes coarse timing scalars.
+
+A full delay sweep has 170 transients per VDD, 1,870 total. The validation account allowed two running jobs in total (`QOSMaxJobsPerUserLimit`); your account limits can differ. Full-sweep elapsed times and license consumption have not been benchmarked. Low VDDs have longer transient windows; measure a representative subset before choosing wall time. Timing scalar bisections also require many transients.
+
+## Collect and validate
+
+Each run's `data/` contains only its own shards. After successful completion, collect the four measurement runs into a **new** directory:
+
+```bash
+python3 tools/collect_run.py --output /absolute/path/to/characterization \
+  /absolute/razor-run /absolute/scalars-run /absolute/energy-run /absolute/delay-run
+python3 tools/verify_data.py --data-dir /absolute/path/to/characterization --characterization-only
+```
+
+Collection refuses unfinished tasks, duplicate shard filenames, and an existing destination. It runs `merge_data.py` for you. Quick delay runs intentionally fail the full-coverage verifier. The verifier checks coverage and plausibility; it does not establish physical accuracy.
+
+`e_rec` and `e_recovery_logic` are not measured yet. A reference controller generator and separate diagnostics are described in [RECOVERY.md](RECOVERY.md); its controller-only energy does not fill these full-system model inputs. For model-ready data, add explicitly measured or clearly labeled assumed values at every VDD in `scalars_manual.csv` (`vdd,name,value,unit`), rerun merge, then run verification without `--characterization-only`. Manual values override measured values with the same `(vdd,name)` key. Never silently substitute zero for missing recovery energy.
+
+```bash
+python3 tools/merge_data.py --data-dir /absolute/path/to/characterization
+python3 tools/verify_data.py --data-dir /absolute/path/to/characterization
+```
+
+After reviewing a complete dataset, copy its `delay_table.csv` and `scalars.csv` into repository `data/`, then run `python3 model/run.py`. The committed CSVs initially contain headers only. Definitions and limitations are in [METHODOLOGY.md](METHODOLOGY.md).
+
+## Reference recovery diagnostics
+
+After configuring Cadence, use `VDDS=1.00 NPROT=17 NPEN=2 bash tools/run_sweep.sh recovery 1`. This generates seven controller/restore cases and a separate diagnostic energy CSV. See [RECOVERY.md](RECOVERY.md) for the interface, protocol, and integration limits.
+
+## Custom Razor cell
+
+Export a Spectre subcircuit and all required dependent subcircuits using models available in the configured gpdk045 section (the reference uses `g45n1svt` and `g45p1svt`). Use a unique subcircuit name to avoid clashing with the reference library. The interface needs D, CLK, delayed CLK, RESTORE, Q, shadow Q, ERR, VDD, and VSS. The bench drives delayed CLK; do not generate that delay internally for this characterization.
+
+Set these in your configuration or shell:
+
+```bash
+export RAZOR_FILE=/absolute/path/to/custom_razor.scs
+export RAZOR_SUBCKT=my_razor
+export RAZOR_PINS=d,clk,clkd,restore,q,qs,err,vdd,vss
+bash tools/run_sweep.sh razor 1
+bash tools/run_sweep.sh scalars 1
+```
+
+`RAZOR_PINS` lists **canonical roles in exported positional terminal order**, not the exported terminal names. For an exported order `VSS D CLK CLKD RESTORE Q QS ERR VDD`, use `vss,d,clk,clkd,restore,q,qs,err,vdd`. Each role must occur exactly once. The generator connects these roles to fixed bench signals and metered supplies; the names inside the subcircuit can differ. The custom file is copied into the snapshot; any additional includes must remain accessible on compute nodes.
+
+The functional bench checks early capture, detected late arrival, restore on the following clock, too-late arrival, shadow hold, and arrival-sweep ordering, for both data polarities. Its log ends with `RAZOR_FUNC PASS` or exits with failure. A passing reference cell does not establish compatibility with every exported implementation.
+
+## Remote submission and developer tools
+
+`tools/remote.sh` combines source sync and Slurm submission; it replaces the former `try.sh` development loop. It preserves remote data and never uses `rsync --delete`:
+
+```bash
+TOPK_HOST=your-netid@adroit.princeton.edu \
+TOPK_RDIR=/absolute/remote/repository \
+TOPK_CONFIG=/absolute/remote/topk.env \
+bash tools/remote.sh smoke 1 --time=00:05:00
+```
+
+The remote configuration file must already exist. `TOPK_HOST` defaults to the SSH alias `adroit`. Results remain in the remote run directory; copy selected logs or CSVs back with `rsync`. This helper requires working SSH authentication and rsync on both machines.
+
+`tools/slurm_job.sh` is the array worker, and `tools/ocean_run.sh` is its container-side launcher. Normally invoke only `run_sweep.sh` or `remote.sh`. `gen_cells.py` and `extract_adder.py` rebuild committed cell files when their sources change. `gen_netlists.py` rebuilds disposable benches; do not edit generated netlists. `tools/ref/` preserves the earlier UltraSim experiment and is outside this Slurm workflow.
+
+## OCEAN conventions
+
+- A bench directory contains `netlist`, `netlistHeader`, `netlistFooter`, and `desvars`; `design()` points to `netlist`.
+- OCEAN owns design variables; duplicate netlist `parameters` declarations cause Spectre errors.
+- Source energy is `-VDD * integral(i_plus dt)`, with current read using `getData("Vdut:p" ?result "tran")`.
+- Scripts end with `topkMain`, which exits nonzero on caught errors. The shell wrapper also requires the explicit success marker to catch load/parse failures.
+- stdin is closed for noninteractive execution. Simulation directories are isolated per array task, including cell scalar and Razor runs.
+
+## Validation record
+
+See [SLURM_VALIDATION.md](SLURM_VALIDATION.md) for the actual tested jobs and their limits. Full production sweeps and custom exported cells remain unverified unless that record states otherwise.

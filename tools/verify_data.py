@@ -3,12 +3,17 @@
 Checks: schema, every (vdd, j, edge, background, bit) present, t_first <= t_last, share of failed outputs per VDD,
 t_last of the slowest output non-increasing in VDD, required scalar names present at every VDD with plausible values.
 """
+import argparse
 import csv
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent.parent / "data")
+parser.add_argument("--characterization-only", action="store_true", help="allow missing recovery energy scalars")
+args = parser.parse_args()
+DATA = args.data_dir
 REQUIRED = {  # name: (unit, min, max)
     "t_setup": ("ns", 0, 2), "t_setup_razor": ("ns", 0, 2), "t_setup_shadow": ("ns", -1, 2),
     "t_hold_shadow": ("ns", -1, 2), "t_detect": ("ns", 0, 5), "e_reg": ("fJ", 0, 100),
@@ -63,7 +68,7 @@ def check_scalars(vdds):
         have[r["name"]][float(r["vdd"])] = (float(r["value"]), r["unit"])
     for n, (unit, lo, hi) in REQUIRED.items():
         if n not in have:
-            (warns if n in ("e_rec", "e_recovery_logic") else errs).append(f"scalar {n} missing" + (" (needs the recovery generator)" if n in ("e_rec", "e_recovery_logic") else ""))
+            (warns if args.characterization_only and n in ("e_rec", "e_recovery_logic") else errs).append(f"scalar {n} missing" + (" (needs the recovery generator)" if n in ("e_rec", "e_recovery_logic") else ""))
             continue
         for v in vdds:
             if v not in have[n]:
@@ -77,6 +82,8 @@ def check_scalars(vdds):
 
 
 def main():
+    if not (DATA / "delay_table.csv").exists():
+        errs.append("delay_table.csv missing")
     vdds = check_delay() if (DATA / "delay_table.csv").exists() else set()
     if (DATA / "scalars.csv").exists():
         check_scalars(vdds)

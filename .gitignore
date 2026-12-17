@@ -11,3 +11,4 @@ logs/
 data/delay_table_*.csv
 data/scalars_*.csv
 !data/scalars_manual.csv
+runs/

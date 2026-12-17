@@ -7,6 +7,8 @@ procedure(envOr(name default)
     if(v && strlen(v) > 0 then v else default)))
 
 TOPK_ROOT = envOr("TOPK_ROOT" ".")
+TOPK_DATA = envOr("TOPK_DATA" strcat(TOPK_ROOT "/data"))
+TOPK_SIM = envOr("TOPK_SIM" strcat(TOPK_ROOT "/simulation"))
 T_NS  = 5.0                              ; project clock period (ns)
 T_S   = 5.0e-9
 VDD_ALL = '(0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10)
@@ -16,10 +18,10 @@ procedure(topkOpen(bench tag)
   let((dir)
     simulator('spectre)
     design(strcat(TOPK_ROOT "/netlists/tb/" bench "/netlist"))
-    dir = strcat(TOPK_ROOT "/simulation/" tag)
-    system(strcat("mkdir -p " dir))
+    dir = strcat(TOPK_SIM "/" tag)
+    system(strcat("mkdir -p \"" dir "\""))
     resultsDir(dir)
-    modelFile(list(envOr("GPDK045_MODEL" "/home/nverma/Public/cadence_23.1/gpdk045_v_6_0/models/spectre/gpdk045.scs")
+    modelFile(list(getShellEnvVar("GPDK045_MODEL")
                    envOr("GPDK045_SECTION" "tt")))
     temp(27)
     loadDesVars(strcat(TOPK_ROOT "/netlists/tb/" bench "/desvars"))
@@ -68,8 +70,10 @@ procedure(supplyEnergy(src vdd t0 t1)
 
 ; Run a script body without dropping into the interactive prompt on error.
 procedure(topkMain(fn)
-  unless(errset(funcall(fn) t) printf("TOPK ERROR: script aborted\n"))
-  exit())
+  if(errset(funcall(fn) t) then
+    printf("TOPK SUCCESS\n") exit(0)
+  else
+    printf("TOPK ERROR: script aborted\n") exit(1)))
 
 ; bisection on a predicate that differs at lo and hi; returns the boundary, or nil if not bracketed
 procedure(bisect(lo hi pred n)

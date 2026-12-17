@@ -1,4 +1,4 @@
-; scalars.ocn -- cell-level scalars for model/scalars.csv, written to data/scalars_cells[_<vdd>].csv
+; scalars.ocn -- cell-level scalars for data/scalars.csv, written to data/scalars_cells[_<vdd>].csv
 ;   t_setup (ns)         regular DFF setup, worst of rise/fall                      (bench tb_dff)
 ;   e_reg (fJ/cycle)     one DFF per cycle, average of D static and D toggling      (bench tb_dff_energy)
 ;   e_razor_hold / e_razor_switch (fJ/cycle)  one Razor flop, D static / D toggling  (bench tb_razor_energy)
@@ -12,20 +12,20 @@ G_vdd = 1.0  G_d0 = 0  G_d1 = 1
 
 procedure(dffRun(tArr dR)
   desVar("VDD" G_vdd) desVar("tArr" tArr) desVar("d0" G_d0) desVar("d1" G_d1) desVar("dR" dR) desVar("rest" 0)
-  run()
+  unless(run() error("Spectre transient failed"))
   selectResult('tran)
   lg(vAt("/q" 2.95*T_S) G_vdd))
 
 procedure(dffSetupOK(tArr) dffRun(tArr G_d0) == G_d1)
 
-; Energy of an *_energy bench per copy per cycle (fJ): supply Vx over cycles 4..12 of a 14-cycle run.
+; Energy of an *_energy bench per copy per cycle (fJ): supply Vx over cycles 4..12 of a 13-cycle run.
 procedure(cycleEnergy(vdd ncopy)
   supplyEnergy("Vx" vdd 4*T_S 12*T_S)*1e15/(8*ncopy))
 
 procedure(runEnergy(bench tag tog vdd ncopy)
   desVar("VDD" vdd) desVar("tog" tog)
   analysis('tran ?stop 13*T_S ?maxstep 10p ?errpreset "conservative")
-  run()
+  unless(run() error("Spectre transient failed"))
   selectResult('tran)
   cycleEnergy(vdd ncopy))
 
@@ -39,7 +39,8 @@ procedure(scDff(csv vdd quick)
     foreach(pol '(0 1)
       G_d0 = pol  G_d1 = 1 - pol
       tM = bisect(-2e-9 1e-9 'dffSetupOK nb)
-      when(tM setup = max(setup -tM*1e9)))
+      unless(tM error("DFF setup boundary not bracketed"))
+      setup = max(setup -tM*1e9))
     printf("SC vdd=%g t_setup=%.3f ns\n" vdd setup)
     fprintf(csv "%g,t_setup,%.5f,ns\n" vdd setup)
     topkOpen("tb_dff_energy" "scalars_dffe")
@@ -63,7 +64,7 @@ procedure(scBuf(csv vdd)
     topkOpen("tb_buf" "scalars_buf")
     desVar("VDD" vdd)
     analysis('tran ?stop 10*T_S ?maxstep 5p ?errpreset "conservative")
-    run()
+    unless(run() error("Spectre transient failed"))
     selectResult('tran)
     xi = crossings("/in" vdd/2 0 3*T_S)
     xo = crossings("/n8" vdd/2 0 3*T_S)
@@ -79,7 +80,7 @@ procedure(scalars()
     tag = vddTag()
     part = envOr("PART" "all")
     quick = envOr("QUICK" "") != ""
-    path = strcat(TOPK_ROOT "/data/scalars_cells" if(tag == "all" "" strcat("_" tag)) ".csv")
+    path = strcat(TOPK_DATA "/scalars_cells" if(tag == "all" "" strcat("_" tag)) ".csv")
     csvStart(path "vdd,name,value,unit")
     csv = outfile(path "a")
     foreach(vdd vddList()

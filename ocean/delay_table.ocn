@@ -5,7 +5,7 @@
 ;
 ; Env: VDD_ONLY=<v>  one supply -> data/delay_table_<v>.csv (shard);  unset -> all VDDs -> data/delay_table.csv
 ;      QUICK=1       3 origins x rise x 1 background (about 1 minute per VDD) for sanity checks
-; Run:  tools/ocean_run.sh ocean/delay_table.ocn   (or tools/run_sweep.py delay for all shards in parallel)
+; Run:  tools/ocean_run.sh ocean/delay_table.ocn   (or tools/run_sweep.sh delay for all shards in parallel)
 load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
 
 ; Background = which operand holds the 1 in each propagate bit (bit set -> a=1,b=0, else a=0,b=1).
@@ -68,13 +68,13 @@ procedure(dtRun(csvPath vdd j edge bg m outNets tLaunch tStop)
           fprintf(out "%g,%d,%s,%d,%d,nan,nan,%d\n" vdd j edge bg i ok)))
       close(out)
     else
-      printf("ERROR: run failed vdd=%g j=%d edge=%s bg=%d\n" vdd j edge bg))))
+      error("Delay-table transient failed"))))
 
 procedure(delayTable()
   let((quick tag csvPath outNets tLaunch tStop js edges bgs)
     quick = envOr("QUICK" "") != ""
     tag = vddTag()
-    csvPath = strcat(TOPK_ROOT "/data/" if(tag == "all" "delay_table.csv" strcat("delay_table_" tag ".csv")))
+    csvPath = strcat(TOPK_DATA "/" if(tag == "all" "delay_table.csv" strcat("delay_table_" tag ".csv")))
     topkOpen("tb_delay" strcat("delay_table_" tag))
     outNets = dtOutNets()
     tLaunch = 2*T_S

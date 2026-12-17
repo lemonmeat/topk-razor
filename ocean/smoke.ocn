@@ -1,5 +1,5 @@
 ; smoke.ocn -- one VDD, one vector on tb_delay. Checks toolchain, netlist, supplies, sum correctness, delay, energy.
-; Run:  tools/ocean_run.sh ocean/smoke.ocn     (inside run7 on adroit-vis; see docs/RUNNING.md)
+; Run:  tools/ocean_run.sh ocean/smoke.ocn     (inside the Slurm task container; see docs/RUNNING.md)
 ; Env:  VDD_ONLY=0.8  to change the supply (default 1.0)
 ; Vector: A=0xFFFF, B=0, carry-in 0 -> 1. The carry ripples through all 16 bits: S<15:0> go 1 -> 0, Co goes 0 -> 1.
 load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
@@ -16,7 +16,7 @@ procedure(smoke()
     tLaunch = 2*T_S
     tStop = 4*T_S
     analysis('tran ?stop tStop ?maxstep 10p ?errpreset "conservative")
-    run()
+    unless(run() error("Spectre transient failed"))
     selectResult('tran)
 
     ok = t
@@ -36,6 +36,7 @@ procedure(smoke()
     printf("  input-flop energy, same window  : %.2f fJ\n" supplyEnergy("Vreg" vdd tLaunch tStop)*1e15)
     printf("  load-flop energy, same window   : %.2f fJ\n" supplyEnergy("Vld" vdd tLaunch tStop)*1e15)
     unless(e > 0 ok = nil)
-    printf("SMOKE %s\n" if(ok "PASS" "FAIL"))))
+    printf("SMOKE %s\n" if(ok "PASS" "FAIL"))
+    unless(ok error("Smoke checks failed"))))
 
 topkMain('smoke)

@@ -4,12 +4,16 @@
   data/scalars_{cells,razor,energy}[_<vdd>].csv and data/scalars_manual.csv -> data/scalars.csv
 For a (vdd, name) pair seen in several files the later file wins (manual last), so hand values can override.
 """
+import argparse
 import csv
 import glob
 import sys
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent.parent / "data")
+args = parser.parse_args()
+DATA = args.data_dir
 DELAY_HDR = ["vdd", "origin_j", "edge", "background", "bit_i", "t_first_ns", "t_last_ns", "final_ok"]
 
 

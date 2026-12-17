@@ -9,6 +9,7 @@ load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
 procedure(eaCheck(stream vdd nchk)
   let((p line k bad val exp)
     p = infile(strcat(TOPK_ROOT "/netlists/tb/tb_energy_" stream "/expected.txt"))
+    unless(p error("Expected-sum file missing"))
     bad = 0  k = 1
     while(p && k <= nchk && gets(line p)
       exp = atoi(car(parseString(line " \n")))
@@ -18,13 +19,14 @@ procedure(eaCheck(stream vdd nchk)
       when(abs(val - exp) > 0.5 bad = bad + 1)
       k = k + 1)
     when(p close(p))
+    unless(k == nchk + 1 error("Expected-sum file is too short"))
     bad))
 
 procedure(energyAdder()
   let((nadd tag csvPath out tStart tStop eAdd eReg eLd bad)
     nadd = atoi(envOr("NADD" "100"))
     tag = vddTag()
-    csvPath = strcat(TOPK_ROOT "/data/scalars_energy" if(tag == "all" "" strcat("_" tag)) ".csv")
+    csvPath = strcat(TOPK_DATA "/scalars_energy" if(tag == "all" "" strcat("_" tag)) ".csv")
     csvStart(csvPath "vdd,name,value,unit")
     foreach(stream '("uniform" "signed")
       topkOpen(strcat("tb_energy_" stream) strcat("energy_" stream "_" tag))
@@ -34,13 +36,15 @@ procedure(energyAdder()
         desVar("VDD" vdd)
         analysis('tran ?stop tStop ?maxstep 10p ?errpreset "conservative")
         printf("sim energy stream=%s vdd=%g n=%d\n" stream vdd nadd)
-        when(run()
+        unless(run() error("Energy transient failed"))
+        progn(
           selectResult('tran)
           eAdd = supplyEnergy("Vdut" vdd tStart tStop)*1e15/nadd
           eReg = supplyEnergy("Vreg" vdd tStart tStop)*1e15/nadd
           eLd = supplyEnergy("Vld" vdd tStart tStop)*1e15/nadd
-          bad = if(vdd >= 0.9 then eaCheck(stream vdd 20) else -1)
-          printf("EA stream=%s vdd=%g adder=%.2f fJ/add  inputflops=%.2f  loadflops=%.2f  sum-mismatches(first 20)=%d\n"
+          bad = if(vdd >= 0.9 then eaCheck(stream vdd min(20 nadd)) else -1)
+          when(bad > 0 error("Adder sum checks failed"))
+          printf("EA stream=%s vdd=%g adder=%.2f fJ/add  inputflops=%.2f  loadflops=%.2f  sum-mismatches(up to first 20)=%d\n"
                  stream vdd eAdd eReg eLd bad)
           out = outfile(csvPath "a")
           fprintf(out "%g,e_add_%s,%.4f,fJ\n" vdd stream eAdd)

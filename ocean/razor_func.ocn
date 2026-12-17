@@ -1,5 +1,5 @@
 ; razor_func.ocn -- self-checking functional + timing test of a Razor I flop (default: the reference cell
-; in netlists/cells/stdcells.scs; the Razor team passes their own subckt to tools/gen_netlists.py, see docs/RUNNING.md).
+; in netlists/cells/stdcells.scs; use --razor-file to select a custom subckt in tools/gen_netlists.py, see docs/RUNNING.md).
 ;
 ; Bench tb_razor: clk rises at T, 2T, 3T; clkd = clk delayed by tD. D goes d0 -> d1 at 2T+tArr, back to dR at 2.7T.
 ; restore is asserted for the cycle after the test edge when rest=1. Q, QS, ERR are sampled at 2.95T, Q again at 3.95T.
@@ -24,7 +24,7 @@ procedure(rzRun(tArr dR rest)
   let((ts xs)
     desVar("VDD" G_vdd) desVar("tD" G_tD) desVar("tArr" tArr)
     desVar("d0" G_d0) desVar("d1" G_d1) desVar("dR" dR) desVar("rest" rest)
-    run()
+    unless(run() error("Spectre transient failed"))
     selectResult('tran)
     ts = 2.95*T_S
     xs = crossings("/err" G_vdd/2 2*T_S+G_tD ts)
@@ -113,15 +113,16 @@ procedure(rzVdd(vdd csv quick)
 procedure(razorFunc()
   let((quick vdds csv path allok)
     quick = envOr("QUICK" "") != ""
-    vdds = if(quick then list(1.0) else if(envOr("VDD_ONLY" "") != "" then list(atof(envOr("VDD_ONLY" ""))) else '(0.60 0.85 1.10)))
+    vdds = if(envOr("VDD_ONLY" "") != "" then vddList() else if(quick then list(1.0) else '(0.60 0.85 1.10)))
     topkOpen(G_bench "razor_func")
     analysis('tran ?stop 4*T_S ?maxstep 10p ?errpreset "conservative")
-    path = strcat(TOPK_ROOT "/data/scalars_razor" if(envOr("VDD_ONLY" "") != "" strcat("_" envOr("VDD_ONLY" "")) "") ".csv")
-    unless(quick csvStart(path "vdd,name,value,unit"))
-    csv = unless(quick outfile(path "a"))
+    path = strcat(TOPK_DATA "/scalars_razor" if(envOr("VDD_ONLY" "") != "" strcat("_" envOr("VDD_ONLY" "")) "") ".csv")
+    csvStart(path "vdd,name,value,unit")
+    csv = outfile(path "a")
     allok = t
     foreach(v vdds allok = rzVdd(v csv quick) && allok)
     when(csv close(csv))
-    printf("RAZOR_FUNC %s\n" if(allok "PASS" "FAIL"))))
+    printf("RAZOR_FUNC %s\n" if(allok "PASS" "FAIL"))
+    unless(allok error("Razor checks failed"))))
 
 topkMain('razorFunc)

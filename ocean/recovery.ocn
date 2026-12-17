@@ -1,0 +1,61 @@
+; Reference recovery-controller diagnostics. Submit with tools/run_sweep.sh recovery.
+; Counts, timing, and expected outputs come from the generated benches, not env vars.
+; Energy is controller-only: never exported as full-system e_rec/e_recovery_logic.
+load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
+
+procedure(rcChecks(bench vdd)
+  let((p line fields tt expected measured nets count)
+    p = infile(strcat(TOPK_ROOT "/netlists/tb/" bench "/checks.txt"))
+    unless(p error("Recovery expectation file missing"))
+    nets = '("/stall" "/restore" "/replay" "/ready" "/q" "/qs")
+    count = 0
+    while(gets(line p)
+      fields = parseString(line " \n")
+      unless(length(fields) == 7 error("Malformed recovery expectations"))
+      tt = atof(car(fields))
+      for(i 0 5
+        expected = atoi(nth(i+1 fields))
+        when(expected >= 0
+          measured = vAt(nth(i nets) tt)
+          unless(measured && abs(measured - vdd*expected) < vdd/4
+            printf("RECOVERY FAIL bench=%s net=%s t=%g ns expected=%d measured=%L\n"
+                   bench nth(i nets) tt*1e9 expected measured)
+            error("Recovery waveform check failed"))
+          count = count + 1)))
+    close(p)
+    unless(count > 0 error("Empty recovery expectation file"))
+    printf("RECOVERY checks=%d bench=%s PASS\n" count bench)))
+
+procedure(recovery()
+  let((bench nprot npen ncyc ts windowCycles idleEnergy eventEnergy energy path out)
+    path = strcat(TOPK_DATA "/recovery_" vddTag() ".csv")
+    csvStart(path "vdd,nprot,npen,t_sample_ns,window_cycles,e_ctrl_idle_fj_per_cycle,e_ctrl_event_fj")
+    foreach(vdd vddList()
+      idleEnergy = nil  eventEnergy = nil
+      foreach(case '("idle" "first" "last" "multi" "busy" "reset" "razor")
+        bench = strcat("tb_recovery_" case)
+        topkOpen(bench strcat("recovery_" case "_" vddTag()))
+        ; Counts are structural metadata stored in the bench desvars.
+        nprot = atoi(desVar("NPROT"))
+        npen = atoi(desVar("NPEN"))
+        ncyc = atoi(desVar("NCYC"))
+        ts = atof(desVar("tSample"))
+        windowCycles = ncyc - 1
+        desVar("VDD" vdd)
+        analysis('tran ?stop (ncyc+1)*T_S ?maxstep 10p ?errpreset "conservative")
+        unless(run() error("Recovery transient failed"))
+        selectResult('tran)
+        rcChecks(bench vdd)
+        energy = supplyEnergy("Vctrl" vdd 2*T_S (ncyc+1)*T_S)*1e15
+        when(case == "idle" idleEnergy = energy)
+        when(case == "first" eventEnergy = energy))
+      unless(idleEnergy && eventEnergy error("Recovery energy pair missing"))
+      out = outfile(path "a")
+      fprintf(out "%g,%d,%d,%.5f,%d,%.6f,%.6f\n" vdd nprot npen ts*1e9 windowCycles
+              idleEnergy/windowCycles eventEnergy-idleEnergy)
+      close(out)
+      printf("RECOVERY vdd=%g nprot=%d npen=%d controller idle=%g fJ/cycle incremental event=%g fJ\n"
+             vdd nprot npen idleEnergy/windowCycles eventEnergy-idleEnergy))
+    printf("RECOVERY PASS\n")))
+
+topkMain('recovery)
