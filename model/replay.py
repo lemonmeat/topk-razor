@@ -70,7 +70,7 @@ class Grid:
         return np.where(late.any(0), self.v[top], -np.inf)
 
 
-def events(a, b):
+def events(a, b, cin):
     """Flat delay-table index for each output bit of each addition (-1 if the bit didn't change),
     and the toggle rate of each output bit."""
     n = len(a)
@@ -78,7 +78,7 @@ def events(a, b):
     c = np.zeros((n, NOUT), bool)             # carry into bit i (column 16 = carry-out)
     org = np.full((n, NOUT), -1, np.int32)    # nearest generate/kill below bit i
     out = np.zeros((n, NOUT), bool)
-    carry, last = np.zeros(n, bool), np.full(n, -1, np.int32)
+    carry, last = cin.astype(bool), np.full(n, -1, np.int32)
     for i in range(16):
         pi, gi = ((p >> i) & 1).astype(bool), ((g >> i) & 1).astype(bool)
         c[:, i], org[:, i], out[:, i] = carry, last, pi ^ carry

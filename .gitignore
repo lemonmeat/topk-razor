@@ -5,3 +5,9 @@ psf/
 *.raw
 simulation/
 figures/
+.topk_env
+netlists/tb/
+logs/
+data/delay_table_*.csv
+data/scalars_*.csv
+!data/scalars_manual.csv

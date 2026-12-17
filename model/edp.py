@@ -3,7 +3,7 @@ import numpy as np
 
 from replay import NOUT, T, p_err, worst_v
 
-N_IN = 32                                                       # input register flops (carry-in tied to 0)
+N_IN = 33                                                       # input register flops: a[15:0], b[15:0], carry-in
 REAL = np.arange(NOUT) >= np.arange(-1, 16)[:, None, None]      # (NJ, 1, NOUT): bit_i >= origin_j
 
 

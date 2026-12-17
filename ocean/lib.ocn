@@ -1,0 +1,92 @@
+; lib.ocn -- shared helpers. Every script starts with:  load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
+; Environment (set by tools/ocean_run.sh): TOPK_ROOT, GPDK045_MODEL, GPDK045_SECTION (default tt)
+
+procedure(envOr(name default)
+  let((v)
+    v = getShellEnvVar(name)
+    if(v && strlen(v) > 0 then v else default)))
+
+TOPK_ROOT = envOr("TOPK_ROOT" ".")
+T_NS  = 5.0                              ; project clock period (ns)
+T_S   = 5.0e-9
+VDD_ALL = '(0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10)
+
+; Open a generated netlist in netlists/tb/ with the gpdk045 model; results in simulation/<tag>.
+procedure(topkOpen(bench tag)
+  let((dir)
+    simulator('spectre)
+    design(strcat(TOPK_ROOT "/netlists/tb/" bench "/netlist"))
+    dir = strcat(TOPK_ROOT "/simulation/" tag)
+    system(strcat("mkdir -p " dir))
+    resultsDir(dir)
+    modelFile(list(envOr("GPDK045_MODEL" "/home/nverma/Public/cadence_23.1/gpdk045_v_6_0/models/spectre/gpdk045.scs")
+                   envOr("GPDK045_SECTION" "tt")))
+    temp(27)
+    loadDesVars(strcat(TOPK_ROOT "/netlists/tb/" bench "/desvars"))
+    t))
+
+; Set every design variable the bench declares to its default (a file of "name value" lines).
+procedure(loadDesVars(path)
+  let((p line parts)
+    p = infile(path)
+    when(p
+      while(gets(line p)
+        parts = parseString(line " \n")
+        when(length(parts) >= 2 desVar(car(parts) atof(cadr(parts)))))
+      close(p))
+    t))
+
+; VDD list: VDD_ONLY env var selects a single point (used to shard sweeps).
+procedure(vddList()
+  let((v)
+    v = envOr("VDD_ONLY" "")
+    if(strlen(v) > 0 then list(atof(v)) else VDD_ALL)))
+
+; Tag for sharded outputs, e.g. "0.800" or "all".
+procedure(vddTag()
+  let((v) v = envOr("VDD_ONLY" "")
+    if(strlen(v) > 0 then sprintf(nil "%.3f" atof(v)) else "all")))
+
+procedure(csvStart(path header)
+  let((p) p = outfile(path "w") fprintf(p "%s\n" header) close(p) t))
+
+; ---- waveform helpers (times in seconds) ----------------------------------------------------
+; All 50% crossings of net v (a string like "/s3") in [t0 t1], as a list of times, or nil.
+procedure(crossings(net level t0 t1)
+  let((w xs)
+    w = clip(VT(net) t0 t1)
+    xs = if(w then cross(w level 0 "either" nil nil) else nil)
+    xs))
+
+procedure(lastOf(l) car(last(l)))
+
+; Supply energy (J) drawn from DC source src (e.g. "Vdut") over [t0 t1]: -VDD * integral(i_plus dt).
+procedure(supplyEnergy(src vdd t0 t1)
+  let((w)
+    w = getData(strcat(src ":p") ?result "tran")
+    -vdd * integ(w t0 t1)))
+
+; Run a script body without dropping into the interactive prompt on error.
+procedure(topkMain(fn)
+  unless(errset(funcall(fn) t) printf("TOPK ERROR: script aborted\n"))
+  exit())
+
+; bisection on a predicate that differs at lo and hi; returns the boundary, or nil if not bracketed
+procedure(bisect(lo hi pred n)
+  let((flo fhi mid)
+    flo = funcall(pred lo)
+    fhi = funcall(pred hi)
+    if(flo == fhi then nil else
+      for(i 1 n
+        mid = (lo + hi)/2
+        if(funcall(pred mid) == flo then lo = mid else hi = mid))
+      (lo + hi)/2)))
+
+; Value of net at time t (volts), nil if the waveform is missing.
+procedure(vAt(net tt) value(VT(net) tt))
+
+; bit i of integer x (0/1)
+procedure(bit(x i) bitfield1(x i))
+
+; logic value of a voltage (1 if above vdd/2)
+procedure(lg(v vdd) if(v && v > vdd/2 then 1 else 0))

@@ -1,0 +1,92 @@
+; scalars.ocn -- cell-level scalars for model/scalars.csv, written to data/scalars_cells[_<vdd>].csv
+;   t_setup (ns)         regular DFF setup, worst of rise/fall                      (bench tb_dff)
+;   e_reg (fJ/cycle)     one DFF per cycle, average of D static and D toggling      (bench tb_dff_energy)
+;   e_razor_hold / e_razor_switch (fJ/cycle)  one Razor flop, D static / D toggling  (bench tb_razor_energy)
+;   buf_delay (ns) / buf_energy (fJ per buffer per cycle)  padding buffer chain     (bench tb_buf)
+; Razor timing scalars (t_setup_razor, t_setup_shadow, t_hold_shadow, t_detect) come from ocean/razor_func.ocn.
+; NOT produced here yet (need the recovery generator): e_rec, e_recovery_logic.
+; Env: VDD_ONLY=<v> shard; PART=dff|razor|buf|all (default all); QUICK=1 coarse bisection.
+load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
+
+G_vdd = 1.0  G_d0 = 0  G_d1 = 1
+
+procedure(dffRun(tArr dR)
+  desVar("VDD" G_vdd) desVar("tArr" tArr) desVar("d0" G_d0) desVar("d1" G_d1) desVar("dR" dR) desVar("rest" 0)
+  run()
+  selectResult('tran)
+  lg(vAt("/q" 2.95*T_S) G_vdd))
+
+procedure(dffSetupOK(tArr) dffRun(tArr G_d0) == G_d1)
+
+; Energy of an *_energy bench per copy per cycle (fJ): supply Vx over cycles 4..12 of a 14-cycle run.
+procedure(cycleEnergy(vdd ncopy)
+  supplyEnergy("Vx" vdd 4*T_S 12*T_S)*1e15/(8*ncopy))
+
+procedure(runEnergy(bench tag tog vdd ncopy)
+  desVar("VDD" vdd) desVar("tog" tog)
+  analysis('tran ?stop 13*T_S ?maxstep 10p ?errpreset "conservative")
+  run()
+  selectResult('tran)
+  cycleEnergy(vdd ncopy))
+
+procedure(scDff(csv vdd quick)
+  let((tM setup nb e0 e1)
+    G_vdd = vdd
+    nb = if(quick 6 10)
+    setup = -1e9
+    topkOpen("tb_dff" "scalars_dff")
+    analysis('tran ?stop 4*T_S ?maxstep 10p ?errpreset "conservative")
+    foreach(pol '(0 1)
+      G_d0 = pol  G_d1 = 1 - pol
+      tM = bisect(-2e-9 1e-9 'dffSetupOK nb)
+      when(tM setup = max(setup -tM*1e9)))
+    printf("SC vdd=%g t_setup=%.3f ns\n" vdd setup)
+    fprintf(csv "%g,t_setup,%.5f,ns\n" vdd setup)
+    topkOpen("tb_dff_energy" "scalars_dffe")
+    e0 = runEnergy("tb_dff_energy" "dffe" 0 vdd 8)
+    e1 = runEnergy("tb_dff_energy" "dffe" 1 vdd 8)
+    printf("SC vdd=%g e_reg: static=%.3f toggling=%.3f fJ/cycle\n" vdd e0 e1)
+    fprintf(csv "%g,e_reg,%.5f,fJ\n" vdd (e0 + e1)/2)))
+
+procedure(scRazor(csv vdd)
+  let((e0 e1)
+    topkOpen("tb_razor_energy" "scalars_razore")
+    e0 = runEnergy("tb_razor_energy" "razore" 0 vdd 8)
+    e1 = runEnergy("tb_razor_energy" "razore" 1 vdd 8)
+    printf("SC vdd=%g e_razor_hold=%.3f e_razor_switch=%.3f fJ/cycle\n" vdd e0 e1)
+    fprintf(csv "%g,e_razor_hold,%.5f,fJ\n" vdd e0)
+    fprintf(csv "%g,e_razor_switch,%.5f,fJ\n" vdd e1)))
+
+procedure(scBuf(csv vdd)
+  let((xi xo dr df m e)
+    m = 8
+    topkOpen("tb_buf" "scalars_buf")
+    desVar("VDD" vdd)
+    analysis('tran ?stop 10*T_S ?maxstep 5p ?errpreset "conservative")
+    run()
+    selectResult('tran)
+    xi = crossings("/in" vdd/2 0 3*T_S)
+    xo = crossings("/n8" vdd/2 0 3*T_S)
+    dr = (nth(0 xo) - nth(0 xi))/m
+    df = (nth(1 xo) - nth(1 xi))/m
+    e = supplyEnergy("Vx" vdd 3*T_S 9*T_S)*1e15/(6*m)
+    printf("SC vdd=%g buf_delay rise=%.4f fall=%.4f ns  buf_energy=%.4f fJ/buf/cycle\n" vdd dr*1e9 df*1e9 e)
+    fprintf(csv "%g,buf_delay,%.5f,ns\n" vdd (dr + df)/2*1e9)
+    fprintf(csv "%g,buf_energy,%.5f,fJ\n" vdd e)))
+
+procedure(scalars()
+  let((tag path csv part quick)
+    tag = vddTag()
+    part = envOr("PART" "all")
+    quick = envOr("QUICK" "") != ""
+    path = strcat(TOPK_ROOT "/data/scalars_cells" if(tag == "all" "" strcat("_" tag)) ".csv")
+    csvStart(path "vdd,name,value,unit")
+    csv = outfile(path "a")
+    foreach(vdd vddList()
+      when(part == "dff" || part == "all" scDff(csv vdd quick))
+      when(part == "razor" || part == "all" scRazor(csv vdd))
+      when(part == "buf" || part == "all" scBuf(csv vdd)))
+    close(csv)
+    printf("SCALARS DONE %s\n" path)))
+
+topkMain('scalars)

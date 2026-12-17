@@ -1,91 +1,93 @@
-; delay_table.ocn -- SKELETON. Sweeps VDD x carry origin j x edge x background and writes
-; data/delay_table.csv (columns: vdd,origin_j,edge,background,bit_i,t_first_ns,t_last_ns,final_ok).
-; Run from the repo root:  ocean -nograph -restore ocean/delay_table.ocn
+; delay_table.ocn -- sweep VDD x carry origin j (-1 = carry-in .. 15) x edge x background on tb_delay and write
+;   vdd,origin_j,edge,background,bit_i,t_first_ns,t_last_ns,final_ok
+; Times are measured from the input-flop launch clock edge (2T). t_first/t_last are the first/last 50% crossings of each
+; adder output (S<i>, Co) after launch; final_ok = output at the end of the window is the correct rail for the after-vector.
 ;
-; Testbench assumptions (TODO: match your netlist):
-;   - input register D pins driven by sources whose levels come from design variables
-;     a<i>_0, b<i>_0 (before-vector) and a<i>_1, b<i>_1 (after-vector), each 0 or 1, scaled by vdd,
-;     plus cin_0 / cin_1 for the carry-in
-;   - the D sources switch from the before- to the after-vector between the two clock edges
-;   - clock edge at tLoad captures the before-vector, edge at tLaunch launches the after-vector
-;   - supply set by design variable vdd
+; Env: VDD_ONLY=<v>  one supply -> data/delay_table_<v>.csv (shard);  unset -> all VDDs -> data/delay_table.csv
+;      QUICK=1       3 origins x rise x 1 background (about 1 minute per VDD) for sanity checks
+; Run:  tools/ocean_run.sh ocean/delay_table.ocn   (or tools/run_sweep.py delay for all shards in parallel)
+load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
 
-simulator('spectre)
-design("TODO/netlists/tb_rca16/netlist")              ; TODO: exported testbench netlist
-modelFile('("TODO/gpdk045/models/spectre/gpdk045.scs" "tt"))   ; TODO: model file + section
-resultsDir("./simulation/delay_table")
-
-T       = 5n
-tLoad   = 0.5 * T                ; captures the before-vector
-tLaunch = 1.5 * T                ; launches the after-vector; all times are measured from here
-tStop   = 3.5 * T                ; ~3 cycles total, 2T window for late arrivals
-analysis('tran ?stop tStop ?maxstep 5p)
-desVar("T" T)  desVar("tLoad" tLoad)  desVar("tLaunch" tLaunch)
-
-vddList = '(0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00)
 ; Background = which operand holds the 1 in each propagate bit (bit set -> a=1,b=0, else a=0,b=1).
-bgMasks = '(0x0000 0xFFFF 0x5555 0xAAAA 0x3C96)
+DT_BG = '(0x0000 0xFFFF 0x5555 0xAAAA 0x3C96)
 
-; TODO: node names of the 16 sum bits and the carry-out (adder outputs, i.e. output-flop D pins)
-outNodes = nil
-for(i 0 15 outNodes = append1(outNodes sprintf(nil "/S<%d>" i)))
-outNodes = append1(outNodes "/COUT")
-
-; Vectors for origin j (-1 = carry-in), edge "rise"/"fall", background mask m.
-; Bits below j are kill (0,0), so the carry into bit j is held at 0.
-; Bits j+1..15 propagate per m. Bit j: rise (prop -> gen), fall (gen -> prop); with carry-in 0 the
-; propagating bit j launches a 0 carry, and both the chain and s_j toggle.
+; Vectors for origin j (-1 = carry-in), edge, background mask m. Bits below j are kill (0,0), so the carry into bit j
+; is 0. Bits j+1..15 propagate per m. Bit j: rise = propagate -> generate, fall = generate -> propagate.
 ; Returns list(a0 b0 cin0 a1 b1 cin1).
-procedure(makeVectors(j edge m)
-  let((a b aj bj (a0 0) (b0 0) (a1 0) (b1 0) (cin0 0) (cin1 0))
+procedure(dtVectors(j edge m)
+  let((a0 b0 a1 b1 c0 c1 ai bi aj bj)
+    a0 = 0  b0 = 0  a1 = 0  b1 = 0  c0 = 0  c1 = 0
     for(i max(j+1 0) 15
-      a = bitfield1(m i)  b = 1 - a
-      a0 = a0 + a*2**i  b0 = b0 + b*2**i  a1 = a1 + a*2**i  b1 = b1 + b*2**i)
+      ai = bitfield1(m i)  bi = 1 - ai
+      a0 = a0 + ai*2**i  b0 = b0 + bi*2**i  a1 = a1 + ai*2**i  b1 = b1 + bi*2**i)
     if(j == -1 then
-      if(edge == "rise" then cin1 = 1 else cin0 = 1)
+      if(edge == "rise" then c1 = 1 else c0 = 1)
     else
-      aj = bitfield1(m j)  bj = 1 - aj                ; propagate pattern for bit j
+      aj = bitfield1(m j)  bj = 1 - aj
       if(edge == "rise" then
         a0 = a0 + aj*2**j  b0 = b0 + bj*2**j  a1 = a1 + 2**j  b1 = b1 + 2**j
       else
         a0 = a0 + 2**j  b0 = b0 + 2**j  a1 = a1 + aj*2**j  b1 = b1 + bj*2**j))
-    list(a0 b0 cin0 a1 b1 cin1)))
+    list(a0 b0 c0 a1 b1 c1)))
 
-procedure(setVectors(vec)
+procedure(dtSet(vec)
   for(i 0 15
     desVar(sprintf(nil "a%d_0" i) bitfield1(nth(0 vec) i))
     desVar(sprintf(nil "b%d_0" i) bitfield1(nth(1 vec) i))
     desVar(sprintf(nil "a%d_1" i) bitfield1(nth(3 vec) i))
     desVar(sprintf(nil "b%d_1" i) bitfield1(nth(4 vec) i)))
-  desVar("cin_0" nth(2 vec))
-  desVar("cin_1" nth(5 vec)))
+  desVar("ci_0" nth(2 vec))
+  desVar("ci_1" nth(5 vec)))
 
-; Start the CSV from its header: this wipes rows from any earlier run.
-out = outfile("data/delay_table.csv" "w")
-fprintf(out "vdd,origin_j,edge,background,bit_i,t_first_ns,t_last_ns,final_ok\n")
-close(out)
+; Observation window after launch: slower at low VDD (the adder is much slower below ~0.75 V).
+procedure(dtWindow(vdd) if(vdd >= 0.9 then 10e-9 else if(vdd >= 0.75 then 20e-9 else 40e-9)))
 
-foreach(vdd vddList
-  desVar("vdd" vdd)
-  for(j -1 15
-    foreach(edge '("rise" "fall")
-      bg = 0
-      foreach(m bgMasks
-        vec = makeVectors(j edge m)
-        setVectors(vec)
-        run()
-        selectResult('tran)
-        expected = nth(3 vec) + nth(4 vec) + nth(5 vec)       ; after-vector sum, bit 16 = carry-out
-        out = outfile("data/delay_table.csv" "a")
-        for(i max(j 0) 16
-          w = clip(VT(nth(i outNodes)) tLaunch tStop)
-          ; TODO: check cross() with ?multiple t returns all crossings in your Virtuoso version
-          xs = cross(w vdd/2 1 "either" t "time")
-          ok = if(abs(value(w tStop) - vdd*bitfield1(expected i)) < vdd/4 then 1 else 0)
-          if(xs then
-            fprintf(out "%g,%d,%s,%d,%d,%.5f,%.5f,%d\n" vdd j edge bg i
-                    (car(xs) - tLaunch)/1n (car(last(xs)) - tLaunch)/1n ok)
-          else
-            fprintf(out "%g,%d,%s,%d,%d,nan,nan,%d\n" vdd j edge bg i ok)))
-        close(out)
-        bg = bg + 1))))
+procedure(dtOutNets()
+  let((l) l = nil
+    for(i 0 15 l = append1(l sprintf(nil "/s%d" i)))
+    append1(l "/co")))
+
+procedure(dtRun(csvPath vdd j edge bg m outNets tLaunch tStop)
+  let((vec expected out xs ok vfin first last cnt)
+    vec = dtVectors(j edge m)
+    dtSet(vec)
+    desVar("VDD" vdd)
+    printf("sim vdd=%g j=%d edge=%s bg=%d\n" vdd j edge bg)
+    if(run() then
+      selectResult('tran)
+      expected = nth(3 vec) + nth(4 vec) + nth(5 vec)          ; bit 16 = carry-out
+      out = outfile(csvPath "a")
+      for(i max(j 0) 16
+        xs = crossings(nth(i outNets) vdd/2 tLaunch tStop)
+        vfin = vAt(nth(i outNets) tStop)
+        ok = if(vfin && abs(vfin - vdd*bitfield1(expected i)) < vdd/4 then 1 else 0)
+        if(xs then
+          fprintf(out "%g,%d,%s,%d,%d,%.5f,%.5f,%d\n" vdd j edge bg i
+                  (car(xs) - tLaunch)*1e9 (lastOf(xs) - tLaunch)*1e9 ok)
+        else
+          fprintf(out "%g,%d,%s,%d,%d,nan,nan,%d\n" vdd j edge bg i ok)))
+      close(out)
+    else
+      printf("ERROR: run failed vdd=%g j=%d edge=%s bg=%d\n" vdd j edge bg))))
+
+procedure(delayTable()
+  let((quick tag csvPath outNets tLaunch tStop js edges bgs)
+    quick = envOr("QUICK" "") != ""
+    tag = vddTag()
+    csvPath = strcat(TOPK_ROOT "/data/" if(tag == "all" "delay_table.csv" strcat("delay_table_" tag ".csv")))
+    topkOpen("tb_delay" strcat("delay_table_" tag))
+    outNets = dtOutNets()
+    tLaunch = 2*T_S
+    csvStart(csvPath "vdd,origin_j,edge,background,bit_i,t_first_ns,t_last_ns,final_ok")
+    js = if(quick then '(-1 0 15) else '(-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15))
+    edges = if(quick then '("rise") else '("rise" "fall"))
+    foreach(vdd vddList()
+      tStop = tLaunch + dtWindow(vdd)
+      analysis('tran ?stop tStop ?maxstep 10p ?errpreset "conservative")
+      foreach(j js
+        foreach(edge edges
+          for(bg 0 if(quick then 0 else 4)
+            dtRun(csvPath vdd j edge bg nth(bg DT_BG) outNets tLaunch tStop)))))
+    printf("DELAY_TABLE DONE %s\n" csvPath)))
+
+topkMain('delayTable)

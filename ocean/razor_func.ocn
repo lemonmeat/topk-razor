@@ -1,0 +1,127 @@
+; razor_func.ocn -- self-checking functional + timing test of a Razor I flop (default: the reference cell
+; in netlists/cells/stdcells.scs; the Razor team passes their own subckt to tools/gen_netlists.py, see docs/RUNNING.md).
+;
+; Bench tb_razor: clk rises at T, 2T, 3T; clkd = clk delayed by tD. D goes d0 -> d1 at 2T+tArr, back to dR at 2.7T.
+; restore is asserted for the cycle after the test edge when rest=1. Q, QS, ERR are sampled at 2.95T, Q again at 3.95T.
+;
+; Checks (per VDD and per data polarity):
+;   C1 early data     : Q=new, QS=new, ERR=0
+;   C2 detected window: Q=old, QS=new, ERR=1; with restore, Q=new one cycle later; without, Q=old
+;   C3 too-late data  : Q=old, QS=old, ERR=0 (undetected, marks the edge of the window)
+;   C4 shadow hold    : data changing at tD+1ns after the edge must leave QS=old
+;   C5 monotonic sweep: classes go early -> detected -> late, never back
+; Extracted (ns): t_setup_razor, t_setup_shadow (from clkd), t_hold_shadow (from clkd), t_detect (clkd edge -> ERR)
+;
+; Env: VDD_ONLY=<v> one supply (default 0.60 0.85 1.10); QUICK=1 one supply (1.0) and coarse bisection.
+; Output: log lines "RZ ..."  and  data/scalars_razor[_<vdd>].csv  (vdd,name,value,unit)
+load(strcat(getShellEnvVar("TOPK_ROOT") "/ocean/lib.ocn"))
+
+; ---- context shared with the bisection predicates (SKILL lambdas are not lexical closures) -------------
+G_vdd = 1.0  G_tD = 1.2e-9  G_d0 = 0  G_d1 = 1  G_bench = "tb_razor"
+
+; One transient. Returns list(Q QS ERR Qafter tErr_s) with logic values and the ERR delay after the clkd edge (s, nil if none).
+procedure(rzRun(tArr dR rest)
+  let((ts xs)
+    desVar("VDD" G_vdd) desVar("tD" G_tD) desVar("tArr" tArr)
+    desVar("d0" G_d0) desVar("d1" G_d1) desVar("dR" dR) desVar("rest" rest)
+    run()
+    selectResult('tran)
+    ts = 2.95*T_S
+    xs = crossings("/err" G_vdd/2 2*T_S+G_tD ts)
+    list(lg(vAt("/q" ts) G_vdd) lg(vAt("/qs" ts) G_vdd) lg(vAt("/err" ts) G_vdd)
+         lg(vAt("/q" 3.95*T_S) G_vdd) if(xs then car(xs) - 2*T_S - G_tD else nil))))
+
+; setup-style predicates: data goes old -> new at tArr, then returns to old
+procedure(mainSetupOK(tArr) nth(0 rzRun(tArr G_d0 0)) == G_d1)
+procedure(shadowSetupOK(tArr) nth(1 rzRun(tArr G_d0 0)) == G_d1)
+; hold-style predicates: new data arrives tH after the edge and stays
+procedure(shadowHoldOK(tH) nth(1 rzRun(tH G_d1 0)) == G_d0)
+procedure(mainHoldOK(tH) nth(0 rzRun(tH G_d1 0)) == G_d0)
+
+; class of a sample at arrival time tArr: "E" early, "D" detected, "L" late, "?" other
+procedure(rzClass(r new old)
+  cond(((nth(0 r) == new && nth(1 r) == new && nth(2 r) == 0) "E")
+       ((nth(0 r) == old && nth(1 r) == new && nth(2 r) == 1) "D")
+       ((nth(0 r) == old && nth(1 r) == old && nth(2 r) == 0) "L")
+       (t "?")))
+
+procedure(rzCheck(name ok)
+  printf("RZ   %-34s %s\n" name if(ok "PASS" "FAIL"))
+  ok)
+
+procedure(rzVdd(vdd csv quick)
+  let((nbis allok setupM setupS holdS tdet mid r classes s state bad new old tM tS tH tHm)
+    G_vdd = vdd
+    nbis = if(quick 6 10)
+    allok = t
+    tdet = 0.0  setupM = -1e9  setupS = -1e9  holdS = -1e9
+    foreach(pol '(0 1)                      ; pol=0: data rises 0->1, pol=1: falls 1->0
+      G_d0 = pol  G_d1 = 1 - pol
+      old = G_d0  new = G_d1
+      printf("RZ vdd=%g tD=%g ns data %s\n" vdd G_tD*1e9 if(pol == 0 "rises" "falls"))
+      tM = bisect(-2e-9 1e-9 'mainSetupOK nbis)
+      tS = bisect(-1e-9 G_tD+1.5e-9 'shadowSetupOK nbis)
+      tH = bisect(0.0 G_tD+2e-9 'shadowHoldOK nbis)
+      tHm = bisect(-0.5e-9 0.5e-9 'mainHoldOK nbis)
+      allok = allok && rzCheck("bracketed main setup" tM != nil)
+      allok = allok && rzCheck("bracketed shadow setup" tS != nil)
+      allok = allok && rzCheck("bracketed shadow hold" tH != nil)
+      when(tM && tS && tH
+        printf("RZ   arrival limits (ns, vs clk edge): main %.3f  shadow %.3f  shadow-hold %.3f  main-hold %s\n"
+               tM*1e9 tS*1e9 tH*1e9 if(tHm sprintf(nil "%.3f" tHm*1e9) "n/a"))
+        setupM = max(setupM -tM*1e9)
+        setupS = max(setupS (G_tD - tS)*1e9)
+        holdS = max(holdS (tH - G_tD)*1e9)
+        allok = allok && rzCheck("detect window exists (shadow later than main by >50 ps)" tS - tM > 50e-12)
+        ; C1
+        r = rzRun(tM - 0.4e-9 old 0)
+        allok = allok && rzCheck("C1 early: Q=new QS=new ERR=0" rzClass(r new old) == "E")
+        ; C2 detected, no restore / restore
+        mid = (tM + tS)/2
+        r = rzRun(mid old 0)
+        allok = allok && rzCheck("C2 window: Q=old QS=new ERR=1" rzClass(r new old) == "D")
+        allok = allok && rzCheck("C2 no restore: Q stays old next cycle" nth(3 r) == old)
+        when(nth(4 r) tdet = max(tdet nth(4 r)*1e9))
+        r = rzRun(mid old 1)
+        allok = allok && rzCheck("C2 restore: Q=new next cycle" nth(3 r) == new)
+        ; C3
+        r = rzRun(tS + 0.3e-9 old 0)
+        allok = allok && rzCheck("C3 too late: Q=old QS=old ERR=0" rzClass(r new old) == "L")
+        ; C4
+        r = rzRun(G_tD + 1e-9 new 0)
+        allok = allok && rzCheck("C4 hold: QS keeps old when data moves at tD+1ns" nth(1 r) == old && nth(0 r) == old)
+        ; C5
+        classes = nil
+        for(k 0 14
+          classes = append1(classes rzClass(rzRun(-1.5e-9 + k*(G_tD+2.5e-9)/14 old 0) new old)))
+        printf("RZ   sweep classes: %L\n" classes)
+        state = 0  bad = nil
+        foreach(c classes
+          s = cond(((c == "E") 0) ((c == "D") 1) ((c == "L") 2) (t 3))
+          when(s < state || s == 3 bad = t)
+          state = max(state s))
+        allok = allok && rzCheck("C5 sweep monotonic early->detected->late" !bad)))
+    when(csv
+      fprintf(csv "%g,t_setup_razor,%.5f,ns\n" vdd setupM)
+      fprintf(csv "%g,t_setup_shadow,%.5f,ns\n" vdd setupS)
+      fprintf(csv "%g,t_hold_shadow,%.5f,ns\n" vdd holdS)
+      fprintf(csv "%g,t_detect,%.5f,ns\n" vdd tdet))
+    printf("RZ extracted vdd=%g: t_setup_razor=%.3f t_setup_shadow=%.3f t_hold_shadow=%.3f t_detect=%.3f ns\n"
+           vdd setupM setupS holdS tdet)
+    allok))
+
+procedure(razorFunc()
+  let((quick vdds csv path allok)
+    quick = envOr("QUICK" "") != ""
+    vdds = if(quick then list(1.0) else if(envOr("VDD_ONLY" "") != "" then list(atof(envOr("VDD_ONLY" ""))) else '(0.60 0.85 1.10)))
+    topkOpen(G_bench "razor_func")
+    analysis('tran ?stop 4*T_S ?maxstep 10p ?errpreset "conservative")
+    path = strcat(TOPK_ROOT "/data/scalars_razor" if(envOr("VDD_ONLY" "") != "" strcat("_" envOr("VDD_ONLY" "")) "") ".csv")
+    unless(quick csvStart(path "vdd,name,value,unit"))
+    csv = unless(quick outfile(path "a"))
+    allok = t
+    foreach(v vdds allok = rzVdd(v csv quick) && allok)
+    when(csv close(csv))
+    printf("RAZOR_FUNC %s\n" if(allok "PASS" "FAIL"))))
+
+topkMain('razorFunc)
