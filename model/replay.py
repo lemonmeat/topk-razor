@@ -1,5 +1,6 @@
 """Load the Spectre CSVs, interpolate them over VDD, extract per-addition events, count replays."""
 import csv
+import os
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,9 @@ NOUT = 17                  # sum bits 0..15 and carry-out (16)
 NJ = 17                    # origin index j + 1, so 0 is carry-in
 EDGE = {"rise": 0, "fall": 1}
 DV = 0.002                 # V, interpolation grid step
+# Longest shadow delay the Razor cell supports (ns). Razor_Cell2's shadow window closes when CLK falls, so T/2;
+# set TOPK_TD_MAX=inf for an edge-triggered shadow flop such as the reference razor_ff.
+TD_MAX = float(os.environ.get("TOPK_TD_MAX", T / 2))
 
 
 def hermite(x, y, xq):

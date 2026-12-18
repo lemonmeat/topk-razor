@@ -135,12 +135,11 @@ def generate_benches(api, nprot=17, npen=2, razor_file=None, roles=None):
                 lines.append(source(f'err{bit}', f'e{bit}',
                                     {c: int(bit in err) for c, err in errors.items()}))
         if case == 'razor':
-            nodes = dict(d='d', clk='clk', clkd='clkd', restore='restore', q='q',
-                         qs='qs', err='e0', vdd='vdd_rz', vss='0')
             lines += [f'Vclkd (clkd 0) vsource type=pulse val0=0 val1=VDD delay=T+tD period=T width=T/2 {api.EDGE}',
                       # Both polarities miss main capture, arrive before shadow capture.
                       f'Vd (d 0) vsource type=pwl wave=[0 0 (3*T+400p) 0 (3*T+420p) VDD ({npen+6}*T+400p) VDD ({npen+6}*T+420p) 0]',
-                      'XRZ (' + ' '.join(nodes[r] for r in roles) + ') RAZOR_SUBCKT',
+                      'XRZ (' + api.razor_nodes(roles, err='e0', vdd='vdd_rz') + ') RAZOR_SUBCKT',
+                      *([api.RBAR] if 'rbar' in roles else []),
                       'Cq (q 0) capacitor c=5f', 'Cqs (qs 0) capacitor c=2f',
                       'Cerr (e0 0) capacitor c=2f']
         lines += ['XCTRL (' + ' '.join(f'e{i}' for i in range(nprot)) +

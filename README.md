@@ -11,6 +11,7 @@ data/                 Spectre results (delay_table.csv, scalars.csv); data/refer
 docs/RUNNING.md       Slurm submission, environment configuration, and custom cell validation
 docs/METHODOLOGY.md   measurement definitions, data contract, and model limitations
 docs/RECOVERY.md      reference recovery controller, diagnostics, and remaining integration
+docs/USER_CELLS.md    importing our adder and Razor cell; Razor CLKD schematic edit
 model/streams.py      operand stream generators
 model/replay.py       delay table loading, VDD interpolation, replay counting
 model/edp.py          per-k sizing and EDP metrics

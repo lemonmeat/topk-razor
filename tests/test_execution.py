@@ -24,6 +24,26 @@ class ExecutionTests(unittest.TestCase):
                           (gen.OUT / 'tb_razor/netlist').read_text())
             self.assertIn('XDUT3 (0 d clk clkd restore q3 qs3 err3 vdd_x)',
                           (gen.OUT / 'tb_razor_energy/netlist').read_text())
+            self.assertNotIn('Vrbar', (gen.OUT / 'tb_razor/netlist').read_text())
+
+    def test_razor_reset_and_unconnected_roles(self):
+        spec = importlib.util.spec_from_file_location('gen', ROOT / 'tools/gen_netlists.py')
+        gen = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gen)
+        roles = 'clk,clkd,d,err,nc,vss,q,nc,rbar,restore,qs,vdd'.split(',')
+        self.assertTrue(gen.check_roles(roles))
+        self.assertFalse(gen.check_roles(roles + ['rbar']))
+        self.assertFalse(gen.check_roles([r for r in roles if r != 'qs']))
+        with tempfile.TemporaryDirectory() as tmp:
+            gen.OUT = Path(tmp)
+            gen.seq_bench('tb_razor', 'razor', razor_pins=roles)
+            gen.seq_energy_bench('tb_razor_energy', 'razor', razor_pins=roles)
+            text = (gen.OUT / 'tb_razor/netlist').read_text()
+            self.assertIn('XDUT (clk clkd d err nc_4 0 q nc_7 rbar restore qs vdd_x)', text)
+            self.assertIn('Vrbar (rbar 0)', text)
+            text = (gen.OUT / 'tb_razor_energy/netlist').read_text()
+            self.assertIn('XDUT2 (clk clkd d err2 nc2_4 0 q2 nc2_7 rbar restore qs2 vdd_x)', text)
+            self.assertEqual(text.count('Vrbar'), 1)
 
     def launcher(self, ocean_body):
         with tempfile.TemporaryDirectory() as tmp:

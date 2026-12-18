@@ -1,0 +1,1573 @@
+// Point Netlist Generated on: Dec 17 20:06:03 2026
+// Generated for: spectre
+// Design Netlist Generated on: Nov 24 21:47:50 2026
+// Design library name: ece462
+// Design cell name: 16BitAdder
+// Design view name: schematic
+simulator lang=spectre
+include "ade_e.scs"
+global 0
+parameters VDD=1.1
+include "/home/nverma/Public/cadence_23.1/gpdk045_v_6_0/gpdk045/../models/spectre/gpdk045.scs" section=mc
+
+vec_include "/home/tz4088/ece462/vec/adder_verify_testbench.vec" 
+
+// Library name: ece462
+// Cell name: INV_P1_Q3
+// View name: schematic
+subckt INV_P1_Q3 A GND VDD Z
+    NM0 (Z A GND GND) g45n1svt w=(120n) l=45n nf=1 as=16.8f ad=16.8f \
+        ps=520n pd=520n nrd=1.16667 nrs=1.16667 sa=140n sb=140n sd=160n \
+        sca=226.00151 scb=0.11734 scc=0.02767 m=(1)
+    PM0 (Z A VDD VDD) g45p1svt w=(400n) l=45n nf=1 as=56f ad=56f ps=1.08u \
+        pd=1.08u nrd=350m nrs=350m sa=140n sb=140n sd=160n sca=113.28009 \
+        scb=0.08922 scc=0.01356 m=(1)
+ends INV_P1_Q3
+// End of subcircuit definition.
+
+// Library name: ece462
+// Cell name: 16BitAdd
+// View name: av_extracted
+// View type: maskLayout
+subckt ece462_16BitAdd_av_extracted A0 A1 A10 A11 A12 A13 A14 A15 A2 A3 A4 \
+        A5 A6 A7 A8 A9 B0 B1 B10 B11 B12 B13 B14 B15 B2 B3 B4 B5 B6 B7 B8 \
+        B9 Ci Ci_b Co Co_b GND S0 S1 S10 S11 S12 S13 S14 S15 S2 S3 S4 S5 \
+        S6 S7 S8 S9 VDD
+    I12\|I0\|PM10 (S14 I12\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I12\|I0\|PM8 (I12\|net4 I12\|net3 VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I12\|I1\|PM10 (S15 I12\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I12\|I1\|PM8 (Co Co_b VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I13\|I0\|PM10 (S12 I13\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I13\|I0\|PM8 (I13\|net4 I13\|net3 VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I13\|I1\|PM10 (S13 I13\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I13\|I1\|PM8 (net26 net25 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I11\|I0\|PM10 (S10 I11\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I11\|I0\|PM8 (I11\|net4 I11\|net3 VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I11\|I1\|PM10 (S11 I11\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I11\|I1\|PM8 (net22 net21 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I14\|I0\|PM10 (S8 I14\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I14\|I0\|PM8 (I14\|net4 I14\|net3 VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I14\|I1\|PM10 (S9 I14\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I14\|I1\|PM8 (net20 net19 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I9\|I0\|PM10 (S6 I9\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I9\|I0\|PM8 (I9\|net4 I9\|net3 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I9\|I1\|PM10 (S7 I9\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I9\|I1\|PM8 (net14 net13 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I10\|I0\|PM10 (S4 I10\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I10\|I0\|PM8 (I10\|net4 I10\|net3 VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I10\|I1\|PM10 (S5 I10\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I10\|I1\|PM8 (net6 net5 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I8\|I0\|PM10 (S2 I8\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I8\|I0\|PM8 (I8\|net4 I8\|net3 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I8\|I1\|PM10 (S3 I8\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I8\|I1\|PM8 (net8 net7 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I0\|I0\|PM10 (S0 I0\|I0\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I0\|I0\|PM8 (I0\|net4 I0\|net3 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I0\|I1\|PM10 (S1 I0\|I1\|net2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I0\|I1\|PM8 (net4 net3 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=70.0024 \
+        scb=0.0508504 scc=0.0082942 m=(1)
+    I0\|I0\|PM1 (I0\|I0\|P B0 A0 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=57.3155 \
+        scb=0.0365745 scc=0.00584262 m=(1)
+    I0\|I0\|PM9 (I0\|I0\|B_b B0 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=57.3155 \
+        scb=0.0365745 scc=0.00584262 m=(1)
+    I0\|I0\|PM2 (I0\|I0\|P A0 B0 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.4948 \
+        scb=0.0256904 scc=0.00547112 m=(1)
+    I0\|I0\|PM0 (I0\|I0\|P_b I0\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.4948 \
+        scb=0.0256904 scc=0.00547112 m=(1)
+    I0\|I1\|PM2 (I0\|I1\|P A1 B1 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I0\|I1\|PM0 (I0\|I1\|P_b I0\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I0\|I1\|PM1 (I0\|I1\|P B1 A1 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I0\|I1\|PM9 (I0\|I1\|B_b B1 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I8\|I0\|PM1 (I8\|I0\|P B2 A2 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I8\|I0\|PM9 (I8\|I0\|B_b B2 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I8\|I0\|PM2 (I8\|I0\|P A2 B2 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I8\|I0\|PM0 (I8\|I0\|P_b I8\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I8\|I1\|PM2 (I8\|I1\|P A3 B3 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I8\|I1\|PM0 (I8\|I1\|P_b I8\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I8\|I1\|PM1 (I8\|I1\|P B3 A3 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I8\|I1\|PM9 (I8\|I1\|B_b B3 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I10\|I0\|PM1 (I10\|I0\|P B4 A4 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I10\|I0\|PM9 (I10\|I0\|B_b B4 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I10\|I0\|PM2 (I10\|I0\|P A4 B4 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I10\|I0\|PM0 (I10\|I0\|P_b I10\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I10\|I1\|PM2 (I10\|I1\|P A5 B5 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I10\|I1\|PM0 (I10\|I1\|P_b I10\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I10\|I1\|PM1 (I10\|I1\|P B5 A5 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I10\|I1\|PM9 (I10\|I1\|B_b B5 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I9\|I0\|PM1 (I9\|I0\|P B6 A6 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I9\|I0\|PM9 (I9\|I0\|B_b B6 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I9\|I0\|PM2 (I9\|I0\|P A6 B6 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I9\|I0\|PM0 (I9\|I0\|P_b I9\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I9\|I1\|PM2 (I9\|I1\|P A7 B7 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I9\|I1\|PM0 (I9\|I1\|P_b I9\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I9\|I1\|PM1 (I9\|I1\|P B7 A7 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I9\|I1\|PM9 (I9\|I1\|B_b B7 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I14\|I0\|PM1 (I14\|I0\|P B8 A8 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I14\|I0\|PM9 (I14\|I0\|B_b B8 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I14\|I0\|PM2 (I14\|I0\|P A8 B8 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I14\|I0\|PM0 (I14\|I0\|P_b I14\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I14\|I1\|PM2 (I14\|I1\|P A9 B9 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I14\|I1\|PM0 (I14\|I1\|P_b I14\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I14\|I1\|PM1 (I14\|I1\|P B9 A9 VDD) g45p1svt w=(3e-07) l=4.5e-08 nf=1 \
+        as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I14\|I1\|PM9 (I14\|I1\|B_b B9 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I11\|I0\|PM1 (I11\|I0\|P B10 A10 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I11\|I0\|PM9 (I11\|I0\|B_b B10 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I11\|I0\|PM2 (I11\|I0\|P A10 B10 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I11\|I0\|PM0 (I11\|I0\|P_b I11\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I11\|I1\|PM2 (I11\|I1\|P A11 B11 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I11\|I1\|PM0 (I11\|I1\|P_b I11\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I11\|I1\|PM1 (I11\|I1\|P B11 A11 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I11\|I1\|PM9 (I11\|I1\|B_b B11 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I13\|I0\|PM1 (I13\|I0\|P B12 A12 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I13\|I0\|PM9 (I13\|I0\|B_b B12 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I13\|I0\|PM2 (I13\|I0\|P A12 B12 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I13\|I0\|PM0 (I13\|I0\|P_b I13\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I13\|I1\|PM2 (I13\|I1\|P A13 B13 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I13\|I1\|PM0 (I13\|I1\|P_b I13\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I13\|I1\|PM1 (I13\|I1\|P B13 A13 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I13\|I1\|PM9 (I13\|I1\|B_b B13 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I12\|I0\|PM1 (I12\|I0\|P B14 A14 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I12\|I0\|PM9 (I12\|I0\|B_b B14 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I12\|I0\|PM2 (I12\|I0\|P A14 B14 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I12\|I0\|PM0 (I12\|I0\|P_b I12\|I0\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I12\|I1\|PM2 (I12\|I1\|P A15 B15 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.4948 \
+        scb=0.0256904 scc=0.00547112 m=(1)
+    I12\|I1\|PM0 (I12\|I1\|P_b I12\|I1\|P VDD VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.4948 \
+        scb=0.0256904 scc=0.00547112 m=(1)
+    I12\|I1\|PM1 (I12\|I1\|P B15 A15 VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=57.3155 \
+        scb=0.0365745 scc=0.00584262 m=(1)
+    I12\|I1\|PM9 (I12\|I1\|B_b B15 VDD VDD) g45p1svt w=(3e-07) l=4.5e-08 \
+        nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=57.3155 \
+        scb=0.0365745 scc=0.00584262 m=(1)
+    C1 (A0 GND) capacitor c=9.80217e-16
+    C2 (A1 GND) capacitor c=9.98514e-16
+    C3 (A10 GND) capacitor c=9.94184e-16
+    C4 (A11 GND) capacitor c=9.98514e-16
+    C5 (A12 GND) capacitor c=9.94184e-16
+    C6 (A13 GND) capacitor c=9.98514e-16
+    C7 (A14 GND) capacitor c=9.94184e-16
+    C8 (A15 GND) capacitor c=9.9055e-16
+    C9 (A2 GND) capacitor c=9.94184e-16
+    C10 (A3 GND) capacitor c=9.98514e-16
+    C11 (A4 GND) capacitor c=9.94184e-16
+    C12 (A5 GND) capacitor c=9.98514e-16
+    C13 (A6 GND) capacitor c=9.94184e-16
+    C14 (A7 GND) capacitor c=9.98514e-16
+    C15 (A8 GND) capacitor c=9.94184e-16
+    C16 (A9 GND) capacitor c=9.98514e-16
+    C17 (B0 GND) capacitor c=7.92731e-16
+    C18 (B1 GND) capacitor c=8.02119e-16
+    C19 (B10 GND) capacitor c=8.049e-16
+    C20 (B11 GND) capacitor c=8.02119e-16
+    C21 (B12 GND) capacitor c=8.049e-16
+    C22 (B13 GND) capacitor c=8.02119e-16
+    C23 (B14 GND) capacitor c=8.049e-16
+    C24 (B15 GND) capacitor c=7.91533e-16
+    C25 (B2 GND) capacitor c=8.049e-16
+    C26 (B3 GND) capacitor c=8.02119e-16
+    C27 (B4 GND) capacitor c=8.049e-16
+    C28 (B5 GND) capacitor c=8.02119e-16
+    C29 (B6 GND) capacitor c=8.049e-16
+    C30 (B7 GND) capacitor c=8.02119e-16
+    C31 (B8 GND) capacitor c=8.049e-16
+    C32 (B9 GND) capacitor c=8.02119e-16
+    C33 (Ci GND) capacitor c=3.9528e-16
+    C34 (Ci_b GND) capacitor c=6.57176e-16
+    C35 (Co GND) capacitor c=4.97508e-16
+    C36 (Co_b GND) capacitor c=1.00793e-15
+    C37 (S0 GND) capacitor c=2.83029e-16
+    C38 (S1 GND) capacitor c=2.83039e-16
+    C39 (S10 GND) capacitor c=2.76796e-16
+    C40 (S11 GND) capacitor c=2.83039e-16
+    C41 (S12 GND) capacitor c=2.76796e-16
+    C42 (S13 GND) capacitor c=2.83039e-16
+    C43 (S14 GND) capacitor c=2.76796e-16
+    C44 (S15 GND) capacitor c=2.83219e-16
+    C45 (S2 GND) capacitor c=2.76796e-16
+    C46 (S3 GND) capacitor c=2.83039e-16
+    C47 (S4 GND) capacitor c=2.76796e-16
+    C48 (S5 GND) capacitor c=2.83039e-16
+    C49 (S6 GND) capacitor c=2.76796e-16
+    C50 (S7 GND) capacitor c=2.83039e-16
+    C51 (S8 GND) capacitor c=2.76796e-16
+    C52 (S9 GND) capacitor c=2.83039e-16
+    C53 (VDD GND) capacitor c=2.32278e-14
+    C54 (net3 GND) capacitor c=1.66617e-15
+    C55 (net4 GND) capacitor c=8.78193e-16
+    C56 (I0\|I0\|P GND) capacitor c=1.75743e-15
+    C57 (I0\|I1\|P GND) capacitor c=1.65432e-15
+    C58 (I0\|I0\|B_b GND) capacitor c=1.35949e-15
+    C59 (I0\|net3 GND) capacitor c=9.10536e-16
+    C60 (I0\|I1\|B_b GND) capacitor c=1.4856e-15
+    C61 (I0\|I0\|P_b GND) capacitor c=1.33726e-15
+    C62 (I0\|I1\|P_b GND) capacitor c=1.32239e-15
+    C63 (I0\|I0\|net2 GND) capacitor c=5.39968e-16
+    C64 (I0\|I1\|net2 GND) capacitor c=5.31902e-16
+    C65 (I0\|net4 GND) capacitor c=8.56405e-16
+    C66 (net7 GND) capacitor c=1.66615e-15
+    C67 (net8 GND) capacitor c=8.78193e-16
+    C68 (I8\|I0\|P GND) capacitor c=1.76025e-15
+    C69 (I8\|I1\|P GND) capacitor c=1.65432e-15
+    C70 (I8\|I0\|B_b GND) capacitor c=1.43633e-15
+    C71 (I8\|net3 GND) capacitor c=9.10548e-16
+    C72 (I8\|I1\|B_b GND) capacitor c=1.4856e-15
+    C73 (I8\|I0\|P_b GND) capacitor c=1.33743e-15
+    C74 (I8\|I1\|P_b GND) capacitor c=1.32239e-15
+    C75 (I8\|I0\|net2 GND) capacitor c=5.39968e-16
+    C76 (I8\|I1\|net2 GND) capacitor c=5.31902e-16
+    C77 (I8\|net4 GND) capacitor c=8.56345e-16
+    C78 (net5 GND) capacitor c=1.66615e-15
+    C79 (net6 GND) capacitor c=8.78193e-16
+    C80 (I10\|I0\|P GND) capacitor c=1.76025e-15
+    C81 (I10\|I1\|P GND) capacitor c=1.65432e-15
+    C82 (I10\|I0\|B_b GND) capacitor c=1.43633e-15
+    C83 (I10\|net3 GND) capacitor c=9.10548e-16
+    C84 (I10\|I1\|B_b GND) capacitor c=1.4856e-15
+    C85 (I10\|I0\|P_b GND) capacitor c=1.33743e-15
+    C86 (I10\|I1\|P_b GND) capacitor c=1.32239e-15
+    C87 (I10\|I0\|net2 GND) capacitor c=5.39968e-16
+    C88 (I10\|I1\|net2 GND) capacitor c=5.31902e-16
+    C89 (I10\|net4 GND) capacitor c=8.56345e-16
+    C90 (net13 GND) capacitor c=1.66615e-15
+    C91 (net14 GND) capacitor c=8.78193e-16
+    C92 (I9\|I0\|P GND) capacitor c=1.76025e-15
+    C93 (I9\|I1\|P GND) capacitor c=1.65432e-15
+    C94 (I9\|I0\|B_b GND) capacitor c=1.43633e-15
+    C95 (I9\|net3 GND) capacitor c=9.10548e-16
+    C96 (I9\|I1\|B_b GND) capacitor c=1.4856e-15
+    C97 (I9\|I0\|P_b GND) capacitor c=1.33743e-15
+    C98 (I9\|I1\|P_b GND) capacitor c=1.32239e-15
+    C99 (I9\|I0\|net2 GND) capacitor c=5.39968e-16
+    C100 (I9\|I1\|net2 GND) capacitor c=5.31902e-16
+    C101 (I9\|net4 GND) capacitor c=8.56345e-16
+    C102 (net19 GND) capacitor c=1.66615e-15
+    C103 (net20 GND) capacitor c=8.78193e-16
+    C104 (I14\|I0\|P GND) capacitor c=1.76025e-15
+    C105 (I14\|I1\|P GND) capacitor c=1.65432e-15
+    C106 (I14\|I0\|B_b GND) capacitor c=1.43633e-15
+    C107 (I14\|net3 GND) capacitor c=9.10548e-16
+    C108 (I14\|I1\|B_b GND) capacitor c=1.4856e-15
+    C109 (I14\|I0\|P_b GND) capacitor c=1.33743e-15
+    C110 (I14\|I1\|P_b GND) capacitor c=1.32239e-15
+    C111 (I14\|I0\|net2 GND) capacitor c=5.39968e-16
+    C112 (I14\|I1\|net2 GND) capacitor c=5.31902e-16
+    C113 (I14\|net4 GND) capacitor c=8.56345e-16
+    C114 (net21 GND) capacitor c=1.66615e-15
+    C115 (net22 GND) capacitor c=8.78193e-16
+    C116 (I11\|I0\|P GND) capacitor c=1.76025e-15
+    C117 (I11\|I1\|P GND) capacitor c=1.65432e-15
+    C118 (I11\|I0\|B_b GND) capacitor c=1.43633e-15
+    C119 (I11\|net3 GND) capacitor c=9.10548e-16
+    C120 (I11\|I1\|B_b GND) capacitor c=1.4856e-15
+    C121 (I11\|I0\|P_b GND) capacitor c=1.33743e-15
+    C122 (I11\|I1\|P_b GND) capacitor c=1.32239e-15
+    C123 (I11\|I0\|net2 GND) capacitor c=5.39968e-16
+    C124 (I11\|I1\|net2 GND) capacitor c=5.31902e-16
+    C125 (I11\|net4 GND) capacitor c=8.56345e-16
+    C126 (net25 GND) capacitor c=1.66615e-15
+    C127 (net26 GND) capacitor c=8.78193e-16
+    C128 (I13\|I0\|P GND) capacitor c=1.76025e-15
+    C129 (I13\|I1\|P GND) capacitor c=1.65432e-15
+    C130 (I13\|I0\|B_b GND) capacitor c=1.43633e-15
+    C131 (I13\|net3 GND) capacitor c=9.10548e-16
+    C132 (I13\|I1\|B_b GND) capacitor c=1.4856e-15
+    C133 (I13\|I0\|P_b GND) capacitor c=1.33743e-15
+    C134 (I13\|I1\|P_b GND) capacitor c=1.32239e-15
+    C135 (I13\|I0\|net2 GND) capacitor c=5.39968e-16
+    C136 (I13\|I1\|net2 GND) capacitor c=5.31902e-16
+    C137 (I13\|net4 GND) capacitor c=8.56345e-16
+    C138 (I12\|I0\|P GND) capacitor c=1.76025e-15
+    C139 (I12\|I1\|P GND) capacitor c=1.65259e-15
+    C140 (I12\|I0\|B_b GND) capacitor c=1.43633e-15
+    C141 (I12\|net3 GND) capacitor c=9.10548e-16
+    C142 (I12\|I1\|B_b GND) capacitor c=1.41422e-15
+    C143 (I12\|I0\|P_b GND) capacitor c=1.33743e-15
+    C144 (I12\|I1\|P_b GND) capacitor c=1.32247e-15
+    C145 (I12\|I0\|net2 GND) capacitor c=5.39968e-16
+    C146 (I12\|I1\|net2 GND) capacitor c=5.31902e-16
+    C147 (I12\|net4 GND) capacitor c=8.57529e-16
+    I12\|I0\|NM3 (I12\|I0\|P I12\|I0\|B_b A14 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I12\|I0\|NM11 (I12\|I0\|B_b B14 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I12\|I0\|NM4 (I12\|I0\|P A14 I12\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I12\|I0\|NM0 (I12\|I0\|P_b I12\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I12\|I0\|NM12 (S14 I12\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I12\|I0\|NM10 (I12\|net4 I12\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I12\|I1\|NM12 (S15 I12\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I12\|I1\|NM10 (Co Co_b GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 nf=1 \
+        as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I12\|I1\|NM4 (I12\|I1\|P A15 I12\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I12\|I1\|NM0 (I12\|I1\|P_b I12\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I12\|I1\|NM3 (I12\|I1\|P I12\|I1\|B_b A15 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I12\|I1\|NM11 (I12\|I1\|B_b B15 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I13\|I0\|NM3 (I13\|I0\|P I13\|I0\|B_b A12 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I13\|I0\|NM11 (I13\|I0\|B_b B12 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I13\|I0\|NM4 (I13\|I0\|P A12 I13\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I13\|I0\|NM0 (I13\|I0\|P_b I13\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I13\|I0\|NM12 (S12 I13\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I13\|I0\|NM10 (I13\|net4 I13\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I13\|I1\|NM12 (S13 I13\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I13\|I1\|NM10 (net26 net25 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I13\|I1\|NM4 (I13\|I1\|P A13 I13\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I13\|I1\|NM0 (I13\|I1\|P_b I13\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I13\|I1\|NM3 (I13\|I1\|P I13\|I1\|B_b A13 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I13\|I1\|NM11 (I13\|I1\|B_b B13 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I11\|I0\|NM3 (I11\|I0\|P I11\|I0\|B_b A10 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I11\|I0\|NM11 (I11\|I0\|B_b B10 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I11\|I0\|NM4 (I11\|I0\|P A10 I11\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I11\|I0\|NM0 (I11\|I0\|P_b I11\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I11\|I0\|NM12 (S10 I11\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I11\|I0\|NM10 (I11\|net4 I11\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I11\|I1\|NM12 (S11 I11\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I11\|I1\|NM10 (net22 net21 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I11\|I1\|NM4 (I11\|I1\|P A11 I11\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I11\|I1\|NM0 (I11\|I1\|P_b I11\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I11\|I1\|NM3 (I11\|I1\|P I11\|I1\|B_b A11 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I11\|I1\|NM11 (I11\|I1\|B_b B11 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I14\|I0\|NM3 (I14\|I0\|P I14\|I0\|B_b A8 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I14\|I0\|NM11 (I14\|I0\|B_b B8 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I14\|I0\|NM4 (I14\|I0\|P A8 I14\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I14\|I0\|NM0 (I14\|I0\|P_b I14\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I14\|I0\|NM12 (S8 I14\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I14\|I0\|NM10 (I14\|net4 I14\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I14\|I1\|NM12 (S9 I14\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I14\|I1\|NM10 (net20 net19 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I14\|I1\|NM4 (I14\|I1\|P A9 I14\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I14\|I1\|NM0 (I14\|I1\|P_b I14\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I14\|I1\|NM3 (I14\|I1\|P I14\|I1\|B_b A9 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I14\|I1\|NM11 (I14\|I1\|B_b B9 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I9\|I0\|NM3 (I9\|I0\|P I9\|I0\|B_b A6 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I9\|I0\|NM11 (I9\|I0\|B_b B6 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I9\|I0\|NM4 (I9\|I0\|P A6 I9\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I9\|I0\|NM0 (I9\|I0\|P_b I9\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I9\|I0\|NM12 (S6 I9\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I9\|I0\|NM10 (I9\|net4 I9\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I9\|I1\|NM12 (S7 I9\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I9\|I1\|NM10 (net14 net13 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 nf=1 \
+        as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I9\|I1\|NM4 (I9\|I1\|P A7 I9\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I9\|I1\|NM0 (I9\|I1\|P_b I9\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I9\|I1\|NM3 (I9\|I1\|P I9\|I1\|B_b A7 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I9\|I1\|NM11 (I9\|I1\|B_b B7 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I10\|I0\|NM3 (I10\|I0\|P I10\|I0\|B_b A4 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I10\|I0\|NM11 (I10\|I0\|B_b B4 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I10\|I0\|NM4 (I10\|I0\|P A4 I10\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I10\|I0\|NM0 (I10\|I0\|P_b I10\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I10\|I0\|NM12 (S4 I10\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I10\|I0\|NM10 (I10\|net4 I10\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I10\|I1\|NM12 (S5 I10\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I10\|I1\|NM10 (net6 net5 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 nf=1 \
+        as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I10\|I1\|NM4 (I10\|I1\|P A5 I10\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I10\|I1\|NM0 (I10\|I1\|P_b I10\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I10\|I1\|NM3 (I10\|I1\|P I10\|I1\|B_b A5 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I10\|I1\|NM11 (I10\|I1\|B_b B5 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I8\|I0\|NM3 (I8\|I0\|P I8\|I0\|B_b A2 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I8\|I0\|NM11 (I8\|I0\|B_b B2 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I8\|I0\|NM4 (I8\|I0\|P A2 I8\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I8\|I0\|NM0 (I8\|I0\|P_b I8\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I8\|I0\|NM12 (S2 I8\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I8\|I0\|NM10 (I8\|net4 I8\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I8\|I1\|NM12 (S3 I8\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I8\|I1\|NM10 (net8 net7 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 nf=1 \
+        as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I8\|I1\|NM4 (I8\|I1\|P A3 I8\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I8\|I1\|NM0 (I8\|I1\|P_b I8\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I8\|I1\|NM3 (I8\|I1\|P I8\|I1\|B_b A3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I8\|I1\|NM11 (I8\|I1\|B_b B3 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I0\|I0\|NM3 (I0\|I0\|P I0\|I0\|B_b A0 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I0\|I0\|NM11 (I0\|I0\|B_b B0 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.6892 \
+        scb=0.0168756 scc=0.00110704 m=(1)
+    I0\|I0\|NM4 (I0\|I0\|P A0 I0\|I0\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I0\|I0\|NM0 (I0\|I0\|P_b I0\|I0\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I0\|I0\|NM12 (S0 I0\|I0\|net2 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I0\|I0\|NM10 (I0\|net4 I0\|net3 GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I0\|I1\|NM12 (S1 I0\|I1\|net2 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I0\|I1\|NM10 (net4 net3 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 nf=1 \
+        as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.3159 \
+        scb=0.0160192 scc=0.000940891 m=(1)
+    I0\|I1\|NM4 (I0\|I1\|P A1 I0\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I0\|I1\|NM0 (I0\|I1\|P_b I0\|I1\|P GND GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I0\|I1\|NM3 (I0\|I1\|P I0\|I1\|B_b A1 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.7935 \
+        scb=0.0158348 scc=0.000940831 m=(1)
+    I0\|I1\|NM11 (I0\|I1\|B_b B1 GND GND) g45n1svt w=(1.2e-07) l=4.5e-08 \
+        nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 nrd=1.16667 \
+        nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=15.2291 \
+        scb=0.0163495 scc=0.00102074 m=(1)
+    I12\|I0\|NM6 (I12\|I0\|net2 I12\|I0\|P net26 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I12\|I0\|NM5 (I12\|I0\|net2 I12\|I0\|P_b net25 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I12\|I0\|NM8 (I12\|net3 I12\|I0\|P net25 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I12\|I0\|NM7 (I12\|net3 I12\|I0\|P_b I12\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I12\|I1\|NM6 (I12\|I1\|net2 I12\|I1\|P I12\|net4 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I12\|I1\|NM5 (I12\|I1\|net2 I12\|I1\|P_b I12\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I12\|I1\|NM8 (Co_b I12\|I1\|P I12\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I12\|I1\|NM7 (Co_b I12\|I1\|P_b I12\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I13\|I0\|NM6 (I13\|I0\|net2 I13\|I0\|P net22 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I13\|I0\|NM5 (I13\|I0\|net2 I13\|I0\|P_b net21 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I13\|I0\|NM8 (I13\|net3 I13\|I0\|P net21 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I13\|I0\|NM7 (I13\|net3 I13\|I0\|P_b I13\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I13\|I1\|NM6 (I13\|I1\|net2 I13\|I1\|P I13\|net4 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I13\|I1\|NM5 (I13\|I1\|net2 I13\|I1\|P_b I13\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I13\|I1\|NM8 (net25 I13\|I1\|P I13\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I13\|I1\|NM7 (net25 I13\|I1\|P_b I13\|I1\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I11\|I0\|NM6 (I11\|I0\|net2 I11\|I0\|P net20 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I11\|I0\|NM5 (I11\|I0\|net2 I11\|I0\|P_b net19 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I11\|I0\|NM8 (I11\|net3 I11\|I0\|P net19 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I11\|I0\|NM7 (I11\|net3 I11\|I0\|P_b I11\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I11\|I1\|NM6 (I11\|I1\|net2 I11\|I1\|P I11\|net4 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I11\|I1\|NM5 (I11\|I1\|net2 I11\|I1\|P_b I11\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I11\|I1\|NM8 (net21 I11\|I1\|P I11\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I11\|I1\|NM7 (net21 I11\|I1\|P_b I11\|I1\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I14\|I0\|NM6 (I14\|I0\|net2 I14\|I0\|P net14 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I14\|I0\|NM5 (I14\|I0\|net2 I14\|I0\|P_b net13 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I14\|I0\|NM8 (I14\|net3 I14\|I0\|P net13 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I14\|I0\|NM7 (I14\|net3 I14\|I0\|P_b I14\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I14\|I1\|NM6 (I14\|I1\|net2 I14\|I1\|P I14\|net4 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I14\|I1\|NM5 (I14\|I1\|net2 I14\|I1\|P_b I14\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I14\|I1\|NM8 (net19 I14\|I1\|P I14\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I14\|I1\|NM7 (net19 I14\|I1\|P_b I14\|I1\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I9\|I0\|NM6 (I9\|I0\|net2 I9\|I0\|P net6 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I9\|I0\|NM5 (I9\|I0\|net2 I9\|I0\|P_b net5 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I9\|I0\|NM8 (I9\|net3 I9\|I0\|P net5 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I9\|I0\|NM7 (I9\|net3 I9\|I0\|P_b I9\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I9\|I1\|NM6 (I9\|I1\|net2 I9\|I1\|P I9\|net4 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I9\|I1\|NM5 (I9\|I1\|net2 I9\|I1\|P_b I9\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I9\|I1\|NM8 (net13 I9\|I1\|P I9\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I9\|I1\|NM7 (net13 I9\|I1\|P_b I9\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I10\|I0\|NM6 (I10\|I0\|net2 I10\|I0\|P net8 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I10\|I0\|NM5 (I10\|I0\|net2 I10\|I0\|P_b net7 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I10\|I0\|NM8 (I10\|net3 I10\|I0\|P net7 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I10\|I0\|NM7 (I10\|net3 I10\|I0\|P_b I10\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I10\|I1\|NM6 (I10\|I1\|net2 I10\|I1\|P I10\|net4 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I10\|I1\|NM5 (I10\|I1\|net2 I10\|I1\|P_b I10\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I10\|I1\|NM8 (net5 I10\|I1\|P I10\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I10\|I1\|NM7 (net5 I10\|I1\|P_b I10\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I8\|I0\|NM6 (I8\|I0\|net2 I8\|I0\|P net4 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I8\|I0\|NM5 (I8\|I0\|net2 I8\|I0\|P_b net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I8\|I0\|NM8 (I8\|net3 I8\|I0\|P net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I8\|I0\|NM7 (I8\|net3 I8\|I0\|P_b I8\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I8\|I1\|NM6 (I8\|I1\|net2 I8\|I1\|P I8\|net4 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I8\|I1\|NM5 (I8\|I1\|net2 I8\|I1\|P_b I8\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I8\|I1\|NM8 (net7 I8\|I1\|P I8\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I8\|I1\|NM7 (net7 I8\|I1\|P_b I8\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I0\|I0\|NM6 (I0\|I0\|net2 I0\|I0\|P Ci GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I0\|I0\|NM5 (I0\|I0\|net2 I0\|I0\|P_b Ci_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I0\|I0\|NM8 (I0\|net3 I0\|I0\|P Ci_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I0\|I0\|NM7 (I0\|net3 I0\|I0\|P_b I0\|I0\|B_b GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=14.3808 scb=0.0153317 scc=0.00086689 m=(1)
+    I0\|I1\|NM6 (I0\|I1\|net2 I0\|I1\|P I0\|net4 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I0\|I1\|NM5 (I0\|I1\|net2 I0\|I1\|P_b I0\|net3 GND) g45n1svt \
+        w=(1.2e-07) l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 \
+        pd=5.2e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=25.062 scb=0.0305333 scc=0.00173377 m=(1)
+    I0\|I1\|NM8 (net3 I0\|I1\|P I0\|net3 GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=25.062 \
+        scb=0.0305333 scc=0.00173377 m=(1)
+    I0\|I1\|NM7 (net3 I0\|I1\|P_b I0\|I1\|B_b GND) g45n1svt w=(1.2e-07) \
+        l=4.5e-08 nf=1 as=1.68e-14 ad=1.68e-14 ps=5.2e-07 pd=5.2e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=14.3808 \
+        scb=0.0153317 scc=0.00086689 m=(1)
+    I12\|I0\|PM4 (I12\|I0\|net2 I12\|I0\|P_b net26 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I12\|I0\|PM3 (I12\|I0\|net2 I12\|I0\|P net25 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I12\|I0\|PM6 (I12\|net3 I12\|I0\|P_b net25 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I12\|I0\|PM5 (I12\|net3 I12\|I0\|P I12\|I0\|B_b VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=51.1054 scb=0.0263496 scc=0.00547247 m=(1)
+    I12\|I1\|PM4 (I12\|I1\|net2 I12\|I1\|P_b I12\|net4 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=69.162 scb=0.0494524 scc=0.00811788 m=(1)
+    I12\|I1\|PM3 (I12\|I1\|net2 I12\|I1\|P I12\|net3 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=50.2886 scb=0.0256402 scc=0.00547111 m=(1)
+    I12\|I1\|PM6 (Co_b I12\|I1\|P_b I12\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I12\|I1\|PM5 (Co_b I12\|I1\|P I12\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I13\|I0\|PM4 (I13\|I0\|net2 I13\|I0\|P_b net22 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I13\|I0\|PM3 (I13\|I0\|net2 I13\|I0\|P net21 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I13\|I0\|PM6 (I13\|net3 I13\|I0\|P_b net21 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I13\|I0\|PM5 (I13\|net3 I13\|I0\|P I13\|I0\|B_b VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=51.1054 scb=0.0263496 scc=0.00547247 m=(1)
+    I13\|I1\|PM4 (I13\|I1\|net2 I13\|I1\|P_b I13\|net4 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=69.162 scb=0.0494524 scc=0.00811788 m=(1)
+    I13\|I1\|PM3 (I13\|I1\|net2 I13\|I1\|P I13\|net3 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=50.2886 scb=0.0256402 scc=0.00547111 m=(1)
+    I13\|I1\|PM6 (net25 I13\|I1\|P_b I13\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I13\|I1\|PM5 (net25 I13\|I1\|P I13\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I11\|I0\|PM4 (I11\|I0\|net2 I11\|I0\|P_b net20 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I11\|I0\|PM3 (I11\|I0\|net2 I11\|I0\|P net19 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I11\|I0\|PM6 (I11\|net3 I11\|I0\|P_b net19 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I11\|I0\|PM5 (I11\|net3 I11\|I0\|P I11\|I0\|B_b VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=51.1054 scb=0.0263496 scc=0.00547247 m=(1)
+    I11\|I1\|PM4 (I11\|I1\|net2 I11\|I1\|P_b I11\|net4 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=69.162 scb=0.0494524 scc=0.00811788 m=(1)
+    I11\|I1\|PM3 (I11\|I1\|net2 I11\|I1\|P I11\|net3 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=50.2886 scb=0.0256402 scc=0.00547111 m=(1)
+    I11\|I1\|PM6 (net21 I11\|I1\|P_b I11\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I11\|I1\|PM5 (net21 I11\|I1\|P I11\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I14\|I0\|PM4 (I14\|I0\|net2 I14\|I0\|P_b net14 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I14\|I0\|PM3 (I14\|I0\|net2 I14\|I0\|P net13 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I14\|I0\|PM6 (I14\|net3 I14\|I0\|P_b net13 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I14\|I0\|PM5 (I14\|net3 I14\|I0\|P I14\|I0\|B_b VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=51.1054 scb=0.0263496 scc=0.00547247 m=(1)
+    I14\|I1\|PM4 (I14\|I1\|net2 I14\|I1\|P_b I14\|net4 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=69.162 scb=0.0494524 scc=0.00811788 m=(1)
+    I14\|I1\|PM3 (I14\|I1\|net2 I14\|I1\|P I14\|net3 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=50.2886 scb=0.0256402 scc=0.00547111 m=(1)
+    I14\|I1\|PM6 (net19 I14\|I1\|P_b I14\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I14\|I1\|PM5 (net19 I14\|I1\|P I14\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I9\|I0\|PM4 (I9\|I0\|net2 I9\|I0\|P_b net6 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I9\|I0\|PM3 (I9\|I0\|net2 I9\|I0\|P net5 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I9\|I0\|PM6 (I9\|net3 I9\|I0\|P_b net5 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I9\|I0\|PM5 (I9\|net3 I9\|I0\|P I9\|I0\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I9\|I1\|PM4 (I9\|I1\|net2 I9\|I1\|P_b I9\|net4 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I9\|I1\|PM3 (I9\|I1\|net2 I9\|I1\|P I9\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I9\|I1\|PM6 (net13 I9\|I1\|P_b I9\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I9\|I1\|PM5 (net13 I9\|I1\|P I9\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I10\|I0\|PM4 (I10\|I0\|net2 I10\|I0\|P_b net8 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I10\|I0\|PM3 (I10\|I0\|net2 I10\|I0\|P net7 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I10\|I0\|PM6 (I10\|net3 I10\|I0\|P_b net7 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I10\|I0\|PM5 (I10\|net3 I10\|I0\|P I10\|I0\|B_b VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=51.1054 scb=0.0263496 scc=0.00547247 m=(1)
+    I10\|I1\|PM4 (I10\|I1\|net2 I10\|I1\|P_b I10\|net4 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=69.162 scb=0.0494524 scc=0.00811788 m=(1)
+    I10\|I1\|PM3 (I10\|I1\|net2 I10\|I1\|P I10\|net3 VDD) g45p1svt \
+        w=(3e-07) l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 \
+        pd=8.8e-07 nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n \
+        sca=50.2886 scb=0.0256402 scc=0.00547111 m=(1)
+    I10\|I1\|PM6 (net5 I10\|I1\|P_b I10\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I10\|I1\|PM5 (net5 I10\|I1\|P I10\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I8\|I0\|PM4 (I8\|I0\|net2 I8\|I0\|P_b net4 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I8\|I0\|PM3 (I8\|I0\|net2 I8\|I0\|P net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I8\|I0\|PM6 (I8\|net3 I8\|I0\|P_b net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I8\|I0\|PM5 (I8\|net3 I8\|I0\|P I8\|I0\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I8\|I1\|PM4 (I8\|I1\|net2 I8\|I1\|P_b I8\|net4 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I8\|I1\|PM3 (I8\|I1\|net2 I8\|I1\|P I8\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I8\|I1\|PM6 (net7 I8\|I1\|P_b I8\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I8\|I1\|PM5 (net7 I8\|I1\|P I8\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I0\|I0\|PM4 (I0\|I0\|net2 I0\|I0\|P_b Ci VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I0\|I0\|PM3 (I0\|I0\|net2 I0\|I0\|P Ci_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I0\|I0\|PM6 (I0\|net3 I0\|I0\|P_b Ci_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I0\|I0\|PM5 (I0\|net3 I0\|I0\|P I0\|I0\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+    I0\|I1\|PM4 (I0\|I1\|net2 I0\|I1\|P_b I0\|net4 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=69.162 \
+        scb=0.0494524 scc=0.00811788 m=(1)
+    I0\|I1\|PM3 (I0\|I1\|net2 I0\|I1\|P I0\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=50.2886 \
+        scb=0.0256402 scc=0.00547111 m=(1)
+    I0\|I1\|PM6 (net3 I0\|I1\|P_b I0\|net3 VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=49.7108 \
+        scb=0.0254246 scc=0.00547103 m=(1)
+    I0\|I1\|PM5 (net3 I0\|I1\|P I0\|I1\|B_b VDD) g45p1svt w=(3e-07) \
+        l=4.5e-08 nf=1 as=4.2e-14 ad=4.2e-14 ps=8.8e-07 pd=8.8e-07 \
+        nrd=1.16667 nrs=1.16667 sa=1.4e-07 sb=1.4e-07 sd=160n sca=51.1054 \
+        scb=0.0263496 scc=0.00547247 m=(1)
+ends ece462_16BitAdd_av_extracted
+// End of subcircuit definition.
+
+// Library name: ece462
+// Cell name: 16BitAdder
+// View name: schematic
+I255 (a_in\<9\> 0 VDD net45) INV_P1_Q3
+I252 (net43 0 VDD b8) INV_P1_Q3
+I247 (a_in\<5\> 0 VDD net41) INV_P1_Q3
+I242 (net37 0 VDD a4) INV_P1_Q3
+I278 (net59 0 VDD a14) INV_P1_Q3
+I273 (a_in\<13\> 0 VDD net58) INV_P1_Q3
+I268 (net56 0 VDD a12) INV_P1_Q3
+I263 (a_in\<11\> 0 VDD net55) INV_P1_Q3
+I258 (b_in\<9\> 0 VDD net53) INV_P1_Q3
+I225 (a_in\<2\> 0 VDD net16) INV_P1_Q3
+I254 (net45 0 VDD a9) INV_P1_Q3
+I240 (net48 0 VDD a6) INV_P1_Q3
+I253 (b_in\<8\> 0 VDD net43) INV_P1_Q3
+I239 (a_in\<6\> 0 VDD net48) INV_P1_Q3
+I251 (a_in\<8\> 0 VDD net30) INV_P1_Q3
+I250 (net30 0 VDD a8) INV_P1_Q3
+I238 (net44 0 VDD b6) INV_P1_Q3
+I249 (b_in\<5\> 0 VDD net42) INV_P1_Q3
+I237 (b_in\<6\> 0 VDD net44) INV_P1_Q3
+I248 (net42 0 VDD b5) INV_P1_Q3
+I246 (net41 0 VDD a5) INV_P1_Q3
+I236 (net35 0 VDD a7) INV_P1_Q3
+I245 (b_in\<4\> 0 VDD net38) INV_P1_Q3
+I244 (net38 0 VDD b4) INV_P1_Q3
+I243 (a_in\<4\> 0 VDD net37) INV_P1_Q3
+I235 (a_in\<7\> 0 VDD net35) INV_P1_Q3
+I234 (net31 0 VDD b7) INV_P1_Q3
+I233 (b_in\<7\> 0 VDD net31) INV_P1_Q3
+I285 (net25 0 VDD b15) INV_P1_Q3
+I100 (net75 0 VDD net72) INV_P1_Q3
+I99 (net151 0 VDD net75) INV_P1_Q3
+I98 (Cin 0 VDD net151) INV_P1_Q3
+I148 (a_in\<1\> 0 VDD net14) INV_P1_Q3
+I147 (net14 0 VDD a1) INV_P1_Q3
+I284 (b_in\<15\> 0 VDD net25) INV_P1_Q3
+I282 (net90 0 VDD a15) INV_P1_Q3
+I281 (a_in\<15\> 0 VDD net90) INV_P1_Q3
+I280 (net88 0 VDD b14) INV_P1_Q3
+I279 (b_in\<14\> 0 VDD net88) INV_P1_Q3
+I257 (net53 0 VDD b9) INV_P1_Q3
+I277 (a_in\<14\> 0 VDD net59) INV_P1_Q3
+I276 (b_in\<13\> 0 VDD net80) INV_P1_Q3
+I275 (net80 0 VDD b13) INV_P1_Q3
+I270 (net78 0 VDD b12) INV_P1_Q3
+I271 (b_in\<12\> 0 VDD net78) INV_P1_Q3
+I272 (net58 0 VDD a13) INV_P1_Q3
+I269 (a_in\<12\> 0 VDD net56) INV_P1_Q3
+I267 (net76 0 VDD b11) INV_P1_Q3
+I260 (net66 0 VDD a10) INV_P1_Q3
+I266 (b_in\<11\> 0 VDD net76) INV_P1_Q3
+I261 (b_in\<10\> 0 VDD net63) INV_P1_Q3
+I264 (net55 0 VDD a11) INV_P1_Q3
+I259 (a_in\<10\> 0 VDD net66) INV_P1_Q3
+I262 (net63 0 VDD b10) INV_P1_Q3
+I230 (net20 0 VDD b3) INV_P1_Q3
+I227 (b_in\<2\> 0 VDD net17) INV_P1_Q3
+I229 (a_in\<3\> 0 VDD net18) INV_P1_Q3
+I231 (b_in\<3\> 0 VDD net20) INV_P1_Q3
+I228 (net18 0 VDD a3) INV_P1_Q3
+I20 (a_in\<0\> 0 VDD net83) INV_P1_Q3
+I19 (b_in\<0\> 0 VDD net91) INV_P1_Q3
+I18 (net91 0 VDD b0) INV_P1_Q3
+I16 (net83 0 VDD a0) INV_P1_Q3
+I224 (net16 0 VDD a2) INV_P1_Q3
+I226 (net17 0 VDD b2) INV_P1_Q3
+I150 (b_in\<1\> 0 VDD net8) INV_P1_Q3
+I149 (net8 0 VDD b1) INV_P1_Q3
+C49 (s_out\<8\> 0) capacitor c=10f
+C48 (s_out\<5\> 0) capacitor c=10f
+C47 (s_out\<4\> 0) capacitor c=10f
+C46 (s_out\<6\> 0) capacitor c=10f
+C16 (Cout 0) capacitor c=10f
+C56 (s_out\<15\> 0) capacitor c=10f
+C55 (s_out\<14\> 0) capacitor c=10f
+C50 (s_out\<9\> 0) capacitor c=10f
+C45 (s_out\<7\> 0) capacitor c=10f
+C54 (s_out\<13\> 0) capacitor c=10f
+C53 (s_out\<12\> 0) capacitor c=10f
+C52 (s_out\<11\> 0) capacitor c=10f
+C51 (s_out\<10\> 0) capacitor c=10f
+C44 (s_out\<3\> 0) capacitor c=10f
+C0 (s_out\<0\> 0) capacitor c=10f
+C43 (s_out\<2\> 0) capacitor c=10f
+C26 (s_out\<1\> 0) capacitor c=10f
+V0 (VDD 0) vsource dc=VDD type=dc
+I286 (a0 a1 a10 a11 a12 a13 a14 a15 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b10 b11 \
+        b12 b13 b14 b15 b2 b3 b4 b5 b6 b7 b8 b9 net75 net72 Cout net1 0 \
+        s_out\<0\> s_out\<1\> s_out\<10\> s_out\<11\> s_out\<12\> \
+        s_out\<13\> s_out\<14\> s_out\<15\> s_out\<2\> s_out\<3\> \
+        s_out\<4\> s_out\<5\> s_out\<6\> s_out\<7\> s_out\<8\> s_out\<9\> \
+        VDD) ece462_16BitAdd_av_extracted
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=sqldb 
+tran tran stop=500n errpreset=moderate write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub

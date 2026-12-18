@@ -1,6 +1,6 @@
 """Generate the Spectre testbench netlists in netlists/tb/ (design only: OCEAN adds model, options, analysis).
 
-Usage: python tools/gen_netlists.py [--razor-file F --razor-subckt NAME --razor-pins d,clk,clkd,restore,q,qs,err,vdd,vss]
+Usage: python tools/gen_netlists.py [--razor-file F --razor-subckt NAME --razor-pins d,clk,clkd,restore,q,qs,err,vdd,vss[,rbar,nc...]]
                                     [--nadd N] [--nbuf M] [which ...]
   which = delay razor razor_energy dff dff_energy buf energy recovery   (default: all)
 
@@ -69,13 +69,26 @@ def delay_bench():
     write("tb_delay", L, dv)
 
 
-def razor_nodes(roles, index=None):
+REQUIRED_ROLES = "d clk clkd restore q qs err vdd vss".split()
+# Error-latch reset (active low), pulsed once per cycle after the ERR samples at 0.7T/0.95T and before clkd.
+RBAR = f"Vrbar (rbar 0) vsource type=pulse val0=VDD val1=0 delay=1.1*T period=T width=0.05*T {EDGE}"
+
+
+def check_roles(roles):
+    """Each required role once, optional rbar (error-latch reset) at most once, nc (unconnected) any number."""
+    extra = [r for r in roles if r not in REQUIRED_ROLES]
+    return (sorted(r for r in roles if r in REQUIRED_ROLES) == sorted(REQUIRED_ROLES)
+            and set(extra) <= {"rbar", "nc"} and extra.count("rbar") <= 1)
+
+
+def razor_nodes(roles, index=None, **override):
     """Map exported positional terminal roles onto stable bench signal names."""
     suffix = "" if index is None else str(index)
     nodes = dict(d="d", clk="clk", clkd="clkd", restore="restore",
                  q="q" + suffix, qs="qs" + suffix, err="err" + suffix,
-                 vdd="vdd_x", vss="0")
-    return " ".join(nodes[role] for role in roles)
+                 vdd="vdd_x", vss="0", rbar="rbar")
+    nodes.update(override)
+    return " ".join(f"nc{suffix}_{n}" if r == "nc" else nodes[r] for n, r in enumerate(roles))
 
 
 def seq_bench(name, cell, razor_file=None, razor_pins=None):
@@ -90,6 +103,8 @@ def seq_bench(name, cell, razor_file=None, razor_pins=None):
         p = razor_pins
         L.append(f"Vclkd (clkd 0) vsource type=pulse val0=0 val1=VDD delay=T+tD period=T width=T/2 {EDGE}")
         L.append(f"Vrst (restore 0) vsource type=pulse val0=0 val1=VDD*rest delay=2.75*T width=T {EDGE}")
+        if "rbar" in p:
+            L.append(RBAR)
         L.append(f"XDUT ({razor_nodes(p)}) RAZOR_SUBCKT")
         L.append("Cq (q 0) capacitor c=5f\nCqs (qs 0) capacitor c=2f\nCerr (err 0) capacitor c=2f")
     else:
@@ -109,6 +124,8 @@ def seq_energy_bench(name, cell, razor_file=None, razor_pins=None, n=8):
         p = razor_pins
         L.append(f"Vclkd (clkd 0) vsource type=pulse val0=0 val1=VDD delay=T+tD period=T width=T/2 {EDGE}")
         L.append("Vrst (restore 0) vsource dc=0 type=dc")
+        if "rbar" in p:
+            L.append(RBAR)
     for i in range(n):
         if cell == "razor":
             L.append(f"XDUT{i} ({razor_nodes(p, i)}) RAZOR_SUBCKT")
@@ -175,10 +192,10 @@ def main():
     ap.add_argument("--nprot", type=int, default=17)
     ap.add_argument("--npen", type=int, default=2)
     a = ap.parse_args()
-    names = "d clk clkd restore q qs err vdd vss".split()
     pins = a.razor_pins.split(",")
-    if len(pins) != len(names) or set(pins) != set(names):
-        ap.error("--razor-pins must list each canonical role exactly once, in exported terminal order")
+    if not check_roles(pins):
+        ap.error("--razor-pins must list d,clk,clkd,restore,q,qs,err,vdd,vss once each, in exported terminal "
+                 "order, plus optional rbar (once) and nc (unconnected outputs)")
     if a.nadd < 1 or a.nbuf != 8:
         ap.error("--nadd must be positive; scalar measurement requires --nbuf 8")
     rf = None if Path(a.razor_file) == CELLS / "stdcells.scs" else a.razor_file

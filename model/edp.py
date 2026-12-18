@@ -1,7 +1,7 @@
 """Per-k Razor sizing (T_d, padding, N_pen, energy) and EDP over the VDD grid."""
 import numpy as np
 
-from replay import NOUT, T, p_err, worst_v
+from replay import NOUT, T, TD_MAX, p_err, worst_v
 
 N_IN = 33                                                       # input register flops: a[15:0], b[15:0], carry-in
 REAL = np.arange(NOUT) >= np.arange(-1, 16)[:, None, None]      # (NJ, 1, NOUT): bit_i >= origin_j
@@ -28,7 +28,7 @@ def sweep(g, code, toggle, e_add, k, vfail_u, vlate_r, npen=None):
             need = t_d[:, None] + s["t_hold_shadow"][:, None] - fastest
             bufs = np.ceil(np.maximum(need, 0) / s["buf_delay"][:, None])
             cout = g.t_last[:, 1:, :, 16].max(2) + bufs * s["buf_delay"][:, None]
-            pad_ok = ~((bufs > 0) & (cout > T + t_d[:, None])).any(1) & np.isfinite(t_d)
+            pad_ok = ~((bufs > 0) & (cout > T + t_d[:, None])).any(1) & np.isfinite(t_d) & (t_d <= TD_MAX)
         ok &= np.logical_and.accumulate(pad_ok[::-1])[::-1]     # can't go below a failing VDD
         nbuf = np.where(np.isfinite(bufs), bufs, 0).sum(1)
         n_pen = np.maximum(1, np.ceil((t_d + s["t_detect"]) / T)) if npen is None else zero + npen

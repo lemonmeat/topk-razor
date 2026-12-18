@@ -61,7 +61,7 @@ vdd,name,value,unit
 
 Both streams return `(a,b,cin)` arrays with N+1 entries; the first is initial state. Carry-in is an independent random bit per addition. `events()` begins the carry chain with `cin`, records output changes and carry origins, and supplies output toggle rates. Default model workload size is one million additions with seed 1. Input-register count is 33, output count is 17. `k=0` protects no outputs; positive k protects the top k sum bits plus carry-out.
 
-The model subtracts setup and a 0.25 ns margin from the main-clock deadline. It sizes a shadow delay and padding, estimates replay probability, and calculates `E_avg = e_add + register/Razor/padding overhead + P_err*e_rec` and `D_avg = T*(1+P_err*N_pen)`. Penalty cycles are derived from shadow delay plus detection delay, or set to five for comparison. The baseline also requires recovery scalar inputs to exist because the energy expression accesses them.
+The model subtracts setup and a 0.25 ns margin from the main-clock deadline. It sizes a shadow delay and padding (the shadow delay is capped at `TOPK_TD_MAX` ns, default T/2; see [USER_CELLS.md](USER_CELLS.md)), estimates replay probability, and calculates `E_avg = e_add + register/Razor/padding overhead + P_err*e_rec` and `D_avg = T*(1+P_err*N_pen)`. Penalty cycles are derived from shadow delay plus detection delay, or set to five for comparison. The baseline also requires recovery scalar inputs to exist because the energy expression accesses them.
 
 ## Limits of the current experiment
 
